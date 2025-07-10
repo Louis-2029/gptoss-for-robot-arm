@@ -1,2 +1,5 @@
-# git_script
-quick command to push to/pull from remote repository
+Yi will support algorithm development and
+software integration for real-time medical robotic systems, with a focus on computer vision, digital twins, and natural
+language processing. Responsibilities include assisting with the development, and testing of real-time sensing,
+computer vision, and control algorithms, as well as integrating software components. under the supervision of Manish
+Sahu. 

@@ -1,0 +1,3 @@
+primary compliance training bundle as the CITI modules required by the IRB(Institutional Review Board)
+
+IRB Bundle: https://www.hopkinsmedicine.org/institutional-review-board/training-requirements/compliance-training

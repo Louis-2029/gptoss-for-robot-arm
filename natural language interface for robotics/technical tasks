@@ -1,0 +1,10 @@
+Audio capturing
+    Use microphone (e.g. lavalier clipped on apron) to capture audio signals.
+Speech to text:
+    Use (pretrained) speech recognition systems (e.g. Whisper/WhisperX/Parakeet) to transcribe spoken commands into text.
+Context-dependent language processing:
+    Implement LLM (e.g. GPT-4o/Llama/DeepsSeek) to understand the context of the commands and generate highl-level plan.
+    High-level Graph-Based Path Planning: A custom graph of nasal structures allows LLMs to find valid movement paths.
+    Low-level motion planning using OMPL
+Command Mapping:
+    Implement a method to map the processed text commands to specific robotic actions..

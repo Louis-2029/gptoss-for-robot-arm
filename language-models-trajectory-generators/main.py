@@ -24,6 +24,8 @@ from prompts.print_output_prompt import PRINT_OUTPUT_PROMPT
 from prompts.task_failure_prompt import TASK_FAILURE_PROMPT
 from prompts.task_summary_prompt import TASK_SUMMARY_PROMPT
 from config import OK, PROGRESS, FAIL, ENDC
+from dotenv import load_dotenv
+load_dotenv()
 
 sys.path.append("./XMem/")
 print = functools.partial(print, flush=True)

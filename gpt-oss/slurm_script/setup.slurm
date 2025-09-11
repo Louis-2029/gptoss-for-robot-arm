@@ -8,11 +8,10 @@
 #SBATCH --cpus-per-task=6
 #SBATCH --time=05:00:00
 #SBATCH --mem-per-cpu=8G
-#SBATCH --output=setup.out
+#SBATCH --output=../slurm_out/setup.out
 #SBATCH --mail-type=begin,end,fail
 #SBATCH --mail-user=ylu174@jhu.edu
-
-module load anaconda3/2024.02-1
+conda init
 conda activate gpt-oss
 cd ..
 jupyter nbconvert --execute --to pdf  setup.ipynb \

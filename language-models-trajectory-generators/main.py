@@ -23,6 +23,7 @@ from prompts.error_correction_prompt import ERROR_CORRECTION_PROMPT
 from prompts.print_output_prompt import PRINT_OUTPUT_PROMPT
 from prompts.task_failure_prompt import TASK_FAILURE_PROMPT
 from prompts.task_summary_prompt import TASK_SUMMARY_PROMPT
+from transformers import pipeline
 from config import OK, PROGRESS, FAIL, ENDC
 from dotenv import load_dotenv
 load_dotenv()
@@ -63,6 +64,36 @@ if __name__ == "__main__":
     xmem_model = XMem(config.xmem_config, "./XMem/saves/XMem.pth", device).eval().to(device)
 
     # API set-up
+    # check whether it is gpt-oss
+    use_gpt_oss = args.language_model == "gpt-oss"
+    if use_gpt_oss:
+        model_id = "openai/gpt-oss-20b"
+        try:
+            print("Loading model on GPU...")
+            pipe = pipeline(
+                "text-generation",
+                model=model_id,
+                torch_dtype="auto",
+                # torch_dtype=torch.float16,
+                device_map="auto",
+                # device_map="cpu",
+                # device=1,
+            )
+        except Exception as e:
+            print(f"Error loading model: {e}")
+            print("Falling back to CPU...")
+            pipe = pipeline(
+                "text-generation",
+                model=model_id,
+                torch_dtype="auto",
+                # torch_dtype=torch.float16,
+                # device_map="auto",
+                device_map="cpu",
+                # device=1,
+                # low_cpu_mem_usage=True,
+            )
+    
+    
     main_connection, env_connection = Pipe()
     api = API(args, main_connection, logger, client, langsam_model, xmem_model, device)
 
@@ -93,7 +124,20 @@ if __name__ == "__main__":
     new_prompt = MAIN_PROMPT.replace("[INSERT EE POSITION]", str(config.ee_start_position)).replace("[INSERT TASK]", command)
 
     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
+    if use_gpt_oss:
+        messages = [
+        {"role": "user", "content": "Generate python script to " + new_prompt},
+    ]
+
+        prompt = messages[0]["content"]
+
+        outputs = pipe(
+            prompt,
+            max_new_tokens=256,  # Small value for quick test
+        )
+        print(outputs[0]["generated_text"])
+    else:
+        messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
     while True:

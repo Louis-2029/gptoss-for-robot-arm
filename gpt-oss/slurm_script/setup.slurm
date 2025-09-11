@@ -11,8 +11,7 @@
 #SBATCH --output=../slurm_out/setup.out
 #SBATCH --mail-type=begin,end,fail
 #SBATCH --mail-user=ylu174@jhu.edu
-conda init
+
 conda activate gpt-oss
 cd ..
-jupyter nbconvert --execute --to pdf  setup.ipynb \
---ExecutePreprocessor.kernel_name=gpt-oss --output ../jupyter_pdf_output/setup.pdf
+jupyter nbconvert --execute --to pdf  setup.ipynb --output ../jupyter_pdf_output/setup.pdf

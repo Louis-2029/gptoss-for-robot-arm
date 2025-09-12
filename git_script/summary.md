@@ -12,4 +12,8 @@ git_pull_request.sh
 main branch: git_fetch_pull.sh
 other branch: git_fetch_pull_branch.sh
 
+# other command
+in linux, convert dos to unix: `sed -i 's/\r$//' FILE_NAME`, e.g., `sed -i 's/\r$//' git_script git_push.sh`
 
+if you meet fatal error on divergent branches when pulling, 
+use `git config pull.rebase false`

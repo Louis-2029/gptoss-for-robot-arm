@@ -1,9 +1,9 @@
-conda create -n gpt-oss python=3.13 -y
+conda create -n gpt_oss_test python=3.13 -y
 
-conda activate gpt-oss
+conda activate gpt_oss_test
 
-pip install transformers
+pip3 install torch torchvision
 
-pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+pip install transformers accelerate ipykernel
 
-pip install accelerate
+pip install -U transformers kernels torch 

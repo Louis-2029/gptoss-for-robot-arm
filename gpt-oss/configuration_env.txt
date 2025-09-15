@@ -4,6 +4,6 @@ conda activate gpt_oss_test
 
 pip3 install torch torchvision
 
-pip install transformers accelerate ipykernel
+pip install transformers accelerate ipykernel ipywidgets
 
 pip install -U transformers kernels torch 

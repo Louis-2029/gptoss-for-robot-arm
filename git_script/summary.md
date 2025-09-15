@@ -12,6 +12,9 @@ git_pull_request.sh
 main branch: git_fetch_pull.sh
 other branch: git_fetch_pull_branch.sh
 
+# linux machine change permission
+in linux, add `chmod -R +x git_script` for a folder, or `chmod +x git_script/git_push.sh` for a single file, to make it executable.
+
 # other command
 in linux, convert dos to unix: `sed -i 's/\r$//' FILE_NAME`, e.g., `sed -i 's/\r$//' git_script git_push.sh`
 

@@ -38,7 +38,7 @@ if __name__ == "__main__":
     openai.api_key = os.getenv("OPENAI_API_KEY")
     client = openai.OpenAI()
 
-    # Parse args
+    # Parse args, determine language model, robot and mode
     parser = argparse.ArgumentParser(description="Main Program.")
     parser.add_argument("-lm", "--language_model", choices=["gpt-4o", "gpt-4o-mini", "gpt-4-turbo", "gpt-4", "gpt-3.5-turbo","gpt-oss"], default="gpt-4o", help="select language model")
     parser.add_argument("-r", "--robot", choices=["sawyer", "franka"], default="sawyer", help="select robot")
@@ -65,33 +65,16 @@ if __name__ == "__main__":
 
     # API set-up
     # check whether it is gpt-oss
-    use_gpt_oss = args.language_model == "gpt-oss"
+    use_gpt_oss = (args.language_model == "gpt-oss")
     if use_gpt_oss:
         model_id = "openai/gpt-oss-20b"
-        try:
-            print("Loading model on GPU...")
-            pipe = pipeline(
-                "text-generation",
-                model=model_id,
-                torch_dtype="auto",
-                # torch_dtype=torch.float16,
-                device_map="auto",
-                # device_map="cpu",
-                # device=1,
-            )
-        except Exception as e:
-            print(f"Error loading model: {e}")
-            print("Falling back to CPU...")
-            pipe = pipeline(
-                "text-generation",
-                model=model_id,
-                torch_dtype="auto",
-                # torch_dtype=torch.float16,
-                # device_map="auto",
-                device_map="cpu",
-                # device=1,
-                # low_cpu_mem_usage=True,
-            )
+
+        pipe = pipeline(
+            "text-generation",
+            model=model_id,
+            dtype="auto",
+            device_map="auto",
+        )
     
     
     main_connection, env_connection = Pipe()
@@ -125,17 +108,7 @@ if __name__ == "__main__":
 
     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
     if use_gpt_oss:
-        messages = [
-        {"role": "user", "content": "Generate python script to " + new_prompt},
-    ]
-
-        prompt = messages[0]["content"]
-
-        outputs = pipe(
-            prompt,
-            max_new_tokens=256,  # Small value for quick test
-        )
-        print(outputs[0]["generated_text"])
+        pass
     else:
         messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)

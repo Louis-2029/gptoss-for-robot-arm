@@ -6,9 +6,4 @@ pip3 install torch torchvision
 
 pip install transformers accelerate ipykernel
 
-<<<<<<< HEAD
 pip install -U transformers kernels torch 
-=======
-pip install accelerate
-pip install hf_xet
->>>>>>> f642e59d378549b29f856ed022668ad2b93eeca5

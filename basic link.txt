@@ -1,7 +1,9 @@
 meeting link:
-Monday: ENT Robotics Research Meeting 2:30 PM - 4:00 PM - https://wse.zoom.us/j/733582042
+Monday: ENT Robotics Research Meeting 2:30 PM - 4:00 PM - 
+https://wse.zoom.us/j/733582042
 
-Thursday: Robotic Vision + Control 4:00 PM - 5:30 PM  https://wse.zoom.us/j/96714636367
+Thursday: Robotic Vision + Control 4:00 PM - 5:30 PM  
+https://wse.zoom.us/j/96714636367
 
 book office hours: 
 https://outlook.office.com/bookwithme/user/4f0f6ef0875e4e66ba6a94dc7b153fd7@jh.edu/meetingtype/OP6F6k_a90-_x9nEQh14MA2?anonymous&ismsaljsauthenabled&ep=mlink

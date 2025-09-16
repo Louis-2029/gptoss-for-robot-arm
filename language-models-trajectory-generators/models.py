@@ -7,6 +7,8 @@ from PIL import Image
 from torchvision import transforms
 from torchvision.utils import draw_bounding_boxes, draw_segmentation_masks
 
+from transformers import pipeline
+
 sys.path.append("./XMem/")
 
 from XMem.inference.inference_core import InferenceCore
@@ -49,28 +51,43 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
     print(new_prompt, file=file)
     messages.append({"role":role, "content":new_prompt})
 
-    completion = client.chat.completions.create(
-        model=model,
-        temperature=0,
-        messages=messages,
-        stream=True
-    )
+    # openai model, e.g. gpt-4o, gpt-4-turbo
+    if hasattr(client, 'chat'):
+        completion = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            messages=messages,
+            stream=True
+        )
 
-    print("assistant:", file=file)
+        print("assistant:", file=file)
 
-    new_output = ""
+        new_output = ""
 
-    for chunk in completion:
-        chunk_content = chunk.choices[0].delta.content
-        finish_reason = chunk.choices[0].finish_reason
-        if chunk_content is not None:
-            print(chunk_content, end="", file=file)
-            new_output += chunk_content
-        else:
-            print("finish_reason:", finish_reason, file=file)
+        for chunk in completion:
+            chunk_content = chunk.choices[0].delta.content
+            finish_reason = chunk.choices[0].finish_reason
+            if chunk_content is not None:
+                print(chunk_content, end="", file=file)
+                new_output += chunk_content
+            else:
+                print("finish_reason:", finish_reason, file=file)
 
-    messages.append({"role":"assistant", "content":new_output})
-
+        messages.append({"role":"assistant", "content":new_output})
+    # gpt-oss model
+    else:
+        prompt=""
+        pipe=pipeline(
+            "text-generation",
+            model="openai/gpt-oss-20b",
+            dtype="auto",
+            device_map="auto",
+        )
+        output=pipe(
+            messages,
+            max_new_tokens=2000,
+        )
+        messages.append({"role":"assistant", "content":output[0]["generated_text"][-1]})
     return messages
 
 

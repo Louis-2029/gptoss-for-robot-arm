@@ -107,10 +107,9 @@ if __name__ == "__main__":
     new_prompt = MAIN_PROMPT.replace("[INSERT EE POSITION]", str(config.ee_start_position)).replace("[INSERT TASK]", command)
 
     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-    if use_gpt_oss:
-        pass
-    else:
-        messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
+    
+    # edit models.get_chatgpt_output to support gpt-oss
+    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
     while True:

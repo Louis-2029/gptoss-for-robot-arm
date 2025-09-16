@@ -52,7 +52,7 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
     messages.append({"role":role, "content":new_prompt})
 
     # openai model, e.g. gpt-4o, gpt-4-turbo
-    if hasattr(client, 'chat'):
+    if model != "gpt-oss":
         completion = client.chat.completions.create(
             model=model,
             temperature=0,
@@ -77,6 +77,7 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
     # gpt-oss model
     else:
         prompt=""
+        print(messages)
         pipe=pipeline(
             "text-generation",
             model="openai/gpt-oss-20b",
@@ -87,7 +88,7 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
             messages,
             max_new_tokens=2000,
         )
-        messages.append({"role":"assistant", "content":output[0]["generated_text"][-1]})
+        messages.append({"role":"assistant", "content":output[0]["generated_text"][-1]["content"]})
     return messages
 
 

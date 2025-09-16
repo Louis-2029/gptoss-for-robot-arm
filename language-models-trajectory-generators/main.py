@@ -110,6 +110,8 @@ if __name__ == "__main__":
     
     # edit models.get_chatgpt_output to support gpt-oss
     messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
+    print(messages)
+    print(len(messages[-1]["content"]))
     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
     while True:

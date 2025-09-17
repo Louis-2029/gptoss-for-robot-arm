@@ -6,12 +6,16 @@
     "configurations": [
 
         {
-            "name": "Python Debugger: Current File",
+            "name": "main.py debug",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/language-models-trajectory-generators/main.py",
             "console": "integratedTerminal",
-            "args": ["-lm", "gpt-oss"]
+            "cwd": "${workspaceFolder}/language-models-trajectory-generators",
+            "args": ["-lm", "gpt-oss"],
+            "env": {
+                "MPLBACKEND": "Agg"   
+            },
         }
     ]
 }

@@ -60,7 +60,13 @@ if __name__ == "__main__":
     torch.set_grad_enabled(False)
 
     # Load models
+    # LangSAM model: language-conditioned object segmentation, used to detect and 
+    # segment objects to obtain bounding boxes and provide object poses to the LLM
     langsam_model = LangSAM()
+    
+    # XMem model: object tracking model will be used at the end of each task execution for success detection, 
+    # by obtaining the poses of the relevant objects over the duration of the task execution and providing them 
+    # to the LLM to determine whether the task was completed successfully or not
     xmem_model = XMem(config.xmem_config, "./XMem/saves/XMem.pth", device).eval().to(device)
 
     # API set-up

@@ -14,6 +14,15 @@ sys.path.append("./XMem/")
 from XMem.inference.inference_core import InferenceCore
 from XMem.inference.interact.interactive_utils import image_to_torch, index_numpy_to_one_hot_torch, torch_prob_to_numpy_mask, overlay_davis
 
+# GPT-OSS model
+pipe=pipeline(
+    "text-generation",
+    model="openai/gpt-oss-20b",
+    dtype="auto",
+    device_map="auto",
+)
+
+
 def get_langsam_output(image, model, segmentation_texts, segmentation_count):
 
     segmentation_texts = " . ".join(segmentation_texts)
@@ -76,14 +85,13 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
         messages.append({"role":"assistant", "content":new_output})
     # gpt-oss model
     else:
-        prompt=""
         print(messages)
-        pipe=pipeline(
-            "text-generation",
-            model="openai/gpt-oss-20b",
-            dtype="auto",
-            device_map="auto",
-        )
+        # pipe=pipeline(
+        #     "text-generation",
+        #     model="openai/gpt-oss-20b",
+        #     dtype="auto",
+        #     device_map="auto",
+        # )
         output=pipe(
             messages,
             max_new_tokens=2000,

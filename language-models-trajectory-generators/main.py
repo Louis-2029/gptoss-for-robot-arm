@@ -158,7 +158,7 @@ if __name__ == "__main__":
                 if api.failed_task:
 
                     logger.info(FAIL + "FAILED TASK! Generating summary of the task execution attempt..." + ENDC)
-
+                    
                     new_prompt += TASK_SUMMARY_PROMPT
                     new_prompt += "\n"
 

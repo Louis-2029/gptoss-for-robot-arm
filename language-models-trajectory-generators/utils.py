@@ -8,6 +8,15 @@ import config
 from PIL import Image
 from torchvision.utils import save_image
 from shapely.geometry import MultiPoint, Polygon, polygon
+import gc
+
+def clear_gpu_memory():
+    
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.ipc_collect()
+
 
 def get_segmentation_mask(model_predictions, segmentation_threshold):
 

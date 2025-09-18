@@ -4,7 +4,6 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
         {
             "name": "main.py debug",
             "type": "debugpy",
@@ -13,6 +12,17 @@
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}/language-models-trajectory-generators",
             "args": ["-lm", "gpt-oss"],
+            "env": {
+                "MPLBACKEND": "Agg"   
+            },
+        },
+        {
+            "name": "gpt-oss setup.py debug",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/gpt-oss/setup.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/gpt-oss",
             "env": {
                 "MPLBACKEND": "Agg"   
             },

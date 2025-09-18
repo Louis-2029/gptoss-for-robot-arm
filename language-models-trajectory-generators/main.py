@@ -28,6 +28,9 @@ from config import OK, PROGRESS, FAIL, ENDC
 from dotenv import load_dotenv
 load_dotenv()
 
+# clear GPU memory
+from utils import clear_gpu_memory
+
 sys.path.append("./XMem/")
 print = functools.partial(print, flush=True)
 
@@ -72,6 +75,8 @@ if __name__ == "__main__":
     # API set-up
     # check whether it is gpt-oss
     use_gpt_oss = (args.language_model == "gpt-oss")
+    pipe=None
+    
     if use_gpt_oss:
         model_id = "openai/gpt-oss-20b"
 
@@ -81,8 +86,7 @@ if __name__ == "__main__":
             dtype="auto",
             device_map="auto",
         )
-    
-    
+        clear_gpu_memory()
     main_connection, env_connection = Pipe()
     api = API(args, main_connection, logger, client, langsam_model, xmem_model, device)
 
@@ -115,7 +119,8 @@ if __name__ == "__main__":
     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
     
     # edit models.get_chatgpt_output to support gpt-oss
-    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
+    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system", pipe=pipe)
+    clear_gpu_memory()
     print(messages)
     print(len(messages[-1]["content"]))
     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
@@ -125,7 +130,7 @@ if __name__ == "__main__":
         while not api.completed_task:
 
             new_prompt = ""
-
+            # check whether the code is working
             if len(messages[-1]["content"].split("```python")) > 1:
 
                 code_block = messages[-1]["content"].split("```python")
@@ -158,7 +163,7 @@ if __name__ == "__main__":
 
                 api.completed_task = False
                 api.failed_task = False
-
+            # code is not working, modify it
             if not api.completed_task:
 
                 if api.failed_task:
@@ -169,7 +174,8 @@ if __name__ == "__main__":
                     new_prompt += "\n"
 
                     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user")
+                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user", pipe=pipe)
+                    clear_gpu_memory()
                     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
                     logger.info(PROGRESS + "RETRYING TASK..." + ENDC)
@@ -183,7 +189,8 @@ if __name__ == "__main__":
                     error = False
 
                     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
+                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system", pipe=pipe)
+                    clear_gpu_memory()
                     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
                     api.failed_task = False
@@ -191,7 +198,8 @@ if __name__ == "__main__":
                 else:
 
                     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user")
+                    messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user", pipe=pipe)
+                    clear_gpu_memory()
                     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
                     error = False
@@ -201,7 +209,8 @@ if __name__ == "__main__":
         new_prompt = input("Enter a command: ")
 
         logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
-        messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user")
+        messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "user", pipe=pipe)
+        clear_gpu_memory()
         logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
         api.completed_task = False

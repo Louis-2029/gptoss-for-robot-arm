@@ -8,19 +8,13 @@ from torchvision import transforms
 from torchvision.utils import draw_bounding_boxes, draw_segmentation_masks
 
 from transformers import pipeline
-
+import gc
 sys.path.append("./XMem/")
 
 from XMem.inference.inference_core import InferenceCore
 from XMem.inference.interact.interactive_utils import image_to_torch, index_numpy_to_one_hot_torch, torch_prob_to_numpy_mask, overlay_davis
 
 # GPT-OSS model
-pipe=pipeline(
-    "text-generation",
-    model="openai/gpt-oss-20b",
-    dtype="auto",
-    device_map="auto",
-)
 
 
 def get_langsam_output(image, model, segmentation_texts, segmentation_count):
@@ -52,9 +46,14 @@ def get_langsam_output(image, model, segmentation_texts, segmentation_count):
 
     return masks, boxes, phrases
 
+def clear_gpu_memory():
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.ipc_collect()
 
 
-def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdout):
+def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdout, pipe=None):
 
     print(role + ":", file=file)
     print(new_prompt, file=file)
@@ -85,7 +84,7 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
         messages.append({"role":"assistant", "content":new_output})
     # gpt-oss model
     else:
-        print(messages)
+        # print(messages)
         # pipe=pipeline(
         #     "text-generation",
         #     model="openai/gpt-oss-20b",
@@ -94,9 +93,11 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
         # )
         output=pipe(
             messages,
-            max_new_tokens=2000,
+            max_new_tokens=1000,
         )
-        messages.append({"role":"assistant", "content":output[0]["generated_text"][-1]["content"]})
+        output_answer=output[0]["generated_text"][-1]["content"]
+        messages.append({"role":"assistant", "content":output_answer})
+        clear_gpu_memory()
     return messages
 
 

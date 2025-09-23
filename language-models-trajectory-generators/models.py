@@ -9,7 +9,8 @@ from torchvision.utils import draw_bounding_boxes, draw_segmentation_masks
 
 from transformers import pipeline
 import gc
-sys.path.append("./XMem/")
+# sys.path.append("./XMem/")
+sys.path.append("/home/ylu174/research/cv_and_robotics/language-models-trajectory-generators/XMem/")
 
 from XMem.inference.inference_core import InferenceCore
 from XMem.inference.interact.interactive_utils import image_to_torch, index_numpy_to_one_hot_torch, torch_prob_to_numpy_mask, overlay_davis

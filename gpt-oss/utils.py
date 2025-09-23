@@ -1,3 +1,6 @@
+import gc
+import torch
+
 def format_txt(text, max_length=75):
     words = text.split()
     result = ""
@@ -17,3 +20,10 @@ def format_txt(text, max_length=75):
         result += line
 
     return result
+
+def clear_gpu_memory():
+    
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        torch.cuda.ipc_collect()

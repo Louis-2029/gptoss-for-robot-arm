@@ -41,6 +41,7 @@ def run_simulation_environment(args, env_connection, logger):
     logger.info(PROGRESS + "Setting up environment..." + ENDC)
 
     physics_client = p.connect(p.GUI)
+    # physics_client = p.connect(p.DIRECT) # Use this for non-graphical version
     p.setAdditionalSearchPath(pybullet_data.getDataPath())
     p.setGravity(0, 0, -9.81)
     plane = p.loadURDF("plane.urdf")

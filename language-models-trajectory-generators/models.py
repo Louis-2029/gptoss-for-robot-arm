@@ -7,10 +7,12 @@ from PIL import Image
 from torchvision import transforms
 from torchvision.utils import draw_bounding_boxes, draw_segmentation_masks
 
+from openai import OpenAI
+
 from transformers import pipeline
 import gc
-# sys.path.append("./XMem/")
-sys.path.append("/home/ylu174/research/cv_and_robotics/language-models-trajectory-generators/XMem/")
+sys.path.append("./XMem/")
+# sys.path.append("/home/ylu174/research/cv_and_robotics/language-models-trajectory-generators/XMem/")
 
 from XMem.inference.inference_core import InferenceCore
 from XMem.inference.interact.interactive_utils import image_to_torch, index_numpy_to_one_hot_torch, torch_prob_to_numpy_mask, overlay_davis
@@ -53,6 +55,14 @@ def clear_gpu_memory():
         torch.cuda.empty_cache()
         torch.cuda.ipc_collect()
 
+def ollama_response(new_prompt):
+    
+    client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+    response = client.chat.completions.create(
+        model="gpt-oss:20b",
+        messages=[{"role": "user", "content": new_prompt}],
+    )
+    return response.choices[0].message.content
 
 def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdout, pipe=None):
 
@@ -92,11 +102,12 @@ def get_chatgpt_output(client, model, new_prompt, messages, role, file=sys.stdou
         #     dtype="auto",
         #     device_map="auto",
         # )
-        output=pipe(
-            messages,
-            max_new_tokens=1000,
-        )
-        output_answer=output[0]["generated_text"][-1]["content"]
+        # output=pipe(
+        #     messages,
+        #     max_new_tokens=1000,
+        # )
+        # output_answer=output[0]["generated_text"][-1]["content"]
+        output_answer=ollama_response(messages[-1]["content"])
         messages.append({"role":"assistant", "content":output_answer})
         clear_gpu_memory()
     return messages

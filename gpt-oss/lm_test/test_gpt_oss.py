@@ -4,7 +4,7 @@
 import sys, os
 import torch
 # import main prompt
-from utils import format_txt
+from util_func import format_txt
 
 if os.path.abspath(os.path.join(os.getcwd(), "../../language-models-trajectory-generators")) not in sys.path:
     sys.path.insert(0,os.path.abspath(os.path.join(os.getcwd(), "../../language-models-trajectory-generators")))

@@ -3,5 +3,5 @@
   <component name="Black">
     <option name="sdkName" value="Python 3.13" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="Remote Python 3.11.13 (sftp://ylu174@LCSR_4090:22/home/ylu174/Anaconda3/envs/LLM_traj/bin/python)" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.10 (cv_and_robotics)" project-jdk-type="Python SDK" />
 </project>

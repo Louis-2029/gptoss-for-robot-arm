@@ -9,4 +9,6 @@ mkdir XMem/saves;
 mkdir -p images/trajectory;
 wget -P XMem/saves https://github.com/hkchengrex/XMem/releases/download/v1.0/XMem.pth
 
-pip install numpy==1.26.2 torch==2.3.1 torchvision==0.18.1
+pip install numpy==1.26.2
+pip install -U transformers kernels torch torchvision
+pip install accelerate ipykernel ipywidgets

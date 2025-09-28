@@ -80,12 +80,12 @@ if __name__ == "__main__":
 
     model_id = "openai/gpt-oss-20b"
 
-    pipe = pipeline(
-        "text-generation",
-        model=model_id,
-        dtype="auto",
-        device_map="auto",
-    )
+    # pipe = pipeline(
+    #     "text-generation",
+    #     model=model_id,
+    #     dtype="auto",
+    #     device_map="auto",
+    # )
     clear_gpu_memory()
     main_connection, env_connection = Pipe()
     api = API(args, main_connection, logger, client, langsam_model, xmem_model, device)

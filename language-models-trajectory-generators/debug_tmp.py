@@ -3,32 +3,22 @@ import functools
 import multiprocessing
 import os
 import sys
-import traceback
-from contextlib import redirect_stdout
-from io import StringIO
 from multiprocessing import Process, Pipe
 
 import openai
 import torch
 from dotenv import load_dotenv
 from lang_sam import LangSAM
-from transformers import pipeline
 
 import config
 import models
 from api import API
-from config import OK, PROGRESS, FAIL, ENDC
+from config import PROGRESS, ENDC
 from env import run_simulation_environment
-from prompts.error_correction_prompt import ERROR_CORRECTION_PROMPT
-from prompts.main_prompt import MAIN_PROMPT
-from prompts.print_output_prompt import PRINT_OUTPUT_PROMPT
-from prompts.task_failure_prompt import TASK_FAILURE_PROMPT
-from prompts.task_summary_prompt import TASK_SUMMARY_PROMPT
 
 load_dotenv()
 
 # clear GPU memory
-from utils import clear_gpu_memory
 
 sys.path.append("./XMem/")
 print = functools.partial(print, flush=True)
@@ -82,13 +72,13 @@ if __name__ == "__main__":
 
     model_id = "openai/gpt-oss-20b"
 
-    pipe = pipeline(
-        "text-generation",
-        model=model_id,
-        dtype="auto",
-        device_map="auto",
-    )
-    clear_gpu_memory()
+    # pipe = pipeline(
+    #     "text-generation",
+    #     model=model_id,
+    #     dtype="auto",
+    #     device_map="auto",
+    # )
+    # clear_gpu_memory()
     main_connection, env_connection = Pipe()
     api = API(args, main_connection, logger, client, langsam_model, xmem_model, device)
 
@@ -102,4 +92,36 @@ if __name__ == "__main__":
     env_process.start()
     [env_connection_message] = main_connection.recv()
 
-    detect_object("canned food")
+    # detect_object("canned food")
+    # parameter values
+    segmentation_text = "canned food"
+    CAPTURE_IMAGES = 1
+    # import tmp
+    from PIL import Image
+    import numpy as np
+
+    api.logger.info(PROGRESS + "Capturing head and wrist camera images..." + ENDC)
+    api.main_connection.send([CAPTURE_IMAGES])
+    [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q,
+     env_connection_message] = api.main_connection.recv()
+    api.logger.info(env_connection_message)
+
+    api.head_camera_position = head_camera_position
+    api.head_camera_orientation_q = head_camera_orientation_q
+    api.wrist_camera_position = wrist_camera_position
+    api.wrist_camera_orientation_q = wrist_camera_orientation_q
+
+    rgb_image_head = Image.open(config.rgb_image_head_path).convert("RGB")
+    depth_image_head = Image.open(config.depth_image_head_path).convert("L")
+    depth_array = np.array(depth_image_head) / 255.
+
+    if api.segmentation_count == 0:
+        xmem_image = Image.fromarray(np.zeros_like(depth_array)).convert("L")
+        xmem_image.save(config.xmem_input_path)
+
+    segmentation_texts = [segmentation_text]
+
+    api.logger.info(PROGRESS + "Segmenting head camera image..." + ENDC)
+    model_predictions, boxes, segmentation_texts = (
+        models.get_langsam_output(rgb_image_head, api.langsam_model,
+                                 segmentation_texts,api.segmentation_count))

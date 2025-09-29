@@ -68,9 +68,9 @@ if __name__ == "__main__":
 
     # API set-up
     # check whether it is gpt-oss
-    use_gpt_oss = True
 
-    model_id = "openai/gpt-oss-20b"
+
+    # model_id = "openai/gpt-oss-20b"
 
     # pipe = pipeline(
     #     "text-generation",
@@ -93,6 +93,7 @@ if __name__ == "__main__":
     [env_connection_message] = main_connection.recv()
 
     # detect_object("canned food")
+    # ====================================================================
     # parameter values
     segmentation_text = "canned food"
     CAPTURE_IMAGES = 1
@@ -100,7 +101,7 @@ if __name__ == "__main__":
     from PIL import Image
     import numpy as np
 
-    api.logger.info(PROGRESS + "Capturing head and wrist camera images..." + ENDC)
+    ## part of detect_object function
     api.main_connection.send([CAPTURE_IMAGES])
     [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q,
      env_connection_message] = api.main_connection.recv()
@@ -122,6 +123,21 @@ if __name__ == "__main__":
     segmentation_texts = [segmentation_text]
 
     api.logger.info(PROGRESS + "Segmenting head camera image..." + ENDC)
-    model_predictions, boxes, segmentation_texts = (
-        models.get_langsam_output(rgb_image_head, api.langsam_model,
-                                 segmentation_texts,api.segmentation_count))
+    # image, gdino model, ["canned food"], 0
+
+    # model_predictions, boxes, segmentation_texts = (models.get_langsam_output(rgb_image_head, api.langsam_model,segmentation_texts,api.segmentation_count))
+    ## get_
+    model = api.langsam_model
+    image = rgb_image_head
+    segmentation_texts = " . ".join(segmentation_texts)
+    # add
+    segmentation_texts = [segmentation_texts]
+    image=[image]
+
+    # masks, boxes, phrases, logits = model.predict(image, segmentation_texts)
+    res = model.predict(image, segmentation_texts)[0]
+    print("res:", res)
+    masks, boxes, phrases, logits = res["masks"], res["boxes"], segmentation_texts, res["scores"]
+    print(masks, boxes, phrases, logits)
+    # gdino_results = model.gdino.predict([image], segmentation_texts, 0.25, 0.3)
+    # print("gdino_results:", gdino_results)

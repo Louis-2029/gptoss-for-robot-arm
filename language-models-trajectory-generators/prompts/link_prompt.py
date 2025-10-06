@@ -14,4 +14,5 @@ basic procedure:
 4.close the gripper
 5.move up
 Please refer to the following print statement.
+Note: execute_trajectory function takes an input of list, where each element is a list of length 4 instead of 3.
 """

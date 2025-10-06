@@ -116,10 +116,10 @@ class API:
         if orientation > 0:
             approach_position = [position[0]-0.01, position[1], height]
         else:
-            approach_position = [position[0]-0.01, position[1], height]
+            approach_position = [position[0]+0.01, position[1], height]
         trajectory = [
             approach_position + [orientation]
-        ] * 100  # 100 points for smooth motion
+        ] * 300
         return trajectory
 
 

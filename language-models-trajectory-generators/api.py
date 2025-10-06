@@ -56,9 +56,7 @@ class API:
             xmem_image.save(config.xmem_input_path)
 
         segmentation_texts = [segmentation_text]
-        # transform rgb_image_head into list
-        if not isinstance(rgb_image_head, list):
-            rgb_image_head = [rgb_image_head]
+   
         self.logger.info(PROGRESS + "Segmenting head camera image..." + ENDC)
         model_predictions, boxes, segmentation_texts = models.get_langsam_output(rgb_image_head, self.langsam_model, segmentation_texts, self.segmentation_count)
         self.logger.info(OK + "Finished segmenting head camera image!" + ENDC)
@@ -112,6 +110,11 @@ class API:
 
         self.trajectory_length += len(trajectory)
 
+    def trajectory_approach(self,position, height, orientation):
+        # Move to the approach position above the canned food
+        approach_position = [position[0], position[1], height]
+        trajectory = [approach_position + [orientation]] * 100  # 100 points for smooth motion
+        return trajectory
 
 
     def open_gripper(self):

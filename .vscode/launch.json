@@ -26,6 +26,30 @@
             "env": {
                 "MPLBACKEND": "Agg"   
             },
+        },
+        {
+            "name": "debug_tmp.py debug",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/language-models-trajectory-generators/debug_tmp.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/language-models-trajectory-generators",
+            "env": {
+                // "MPLBACKEND": "Agg",   
+                "MPLBACKEND": "TkAgg"   
+            },
+        },
+        {
+            "name": "debug_tmp_2.py debug",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/language-models-trajectory-generators/debug_tmp_2.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/language-models-trajectory-generators",
+            "env": {
+                // "MPLBACKEND": "Agg",   
+                "MPLBACKEND": "TkAgg"   
+            },
         }
     ]
 }

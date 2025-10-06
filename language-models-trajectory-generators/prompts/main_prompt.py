@@ -11,6 +11,7 @@ You are, however, able to call any of the following Python functions, if require
 3. open_gripper() -> None: This function will open the gripper on the robot arm, and will also not return anything.
 4. close_gripper() -> None: This function will close the gripper on the robot arm, and will also not return anything.
 5. task_completed() -> None: Call this function only when the task has been completed. This function will also not return anything.
+6. trajectory_approach(position: list, height, orientation): Move to the approach position above the canned food, return the trajectory
 When calling any of the functions, make sure to stop generation after each function call and wait for it to be executed, before calling another function and continuing with your plan.
 
 ENVIRONMENT SET-UP:

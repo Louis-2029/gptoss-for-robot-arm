@@ -9,6 +9,7 @@ from PIL import Image
 from torchvision.utils import save_image
 from shapely.geometry import MultiPoint, Polygon, polygon
 import gc
+import os
 
 def clear_gpu_memory():
     
@@ -17,6 +18,35 @@ def clear_gpu_memory():
         torch.cuda.empty_cache()
         torch.cuda.ipc_collect()
 
+def format_text(text, max_length=75):
+    words = text.split()
+    result = ""
+    line = ""
+
+    for word in words:
+        if len(line) + len(word) + 1 > max_length:
+            result += line + "\n"
+            line = word
+        else:
+            # Add word to current line
+            if line:
+                line += " " + word
+            else:
+                line = word
+    if line:
+        result += line
+
+    return result
+
+def clear_image():
+    path1="./images/"
+    for i in os.listdir(path1):
+        if i.startswith("xmem_output"):
+            os.remove(os.path.join(path1,i))
+    path2="images/trajectory/"
+    for i in os.listdir(path2):
+        if i.startswith("depth_image") or i.startswith("rgb_image"):
+            os.remove(os.path.join(path2,i))
 
 def get_segmentation_mask(model_predictions, segmentation_threshold):
 

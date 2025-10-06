@@ -22,6 +22,7 @@ from prompts.error_correction_prompt import ERROR_CORRECTION_PROMPT
 from prompts.print_output_prompt import PRINT_OUTPUT_PROMPT
 from prompts.task_failure_prompt import TASK_FAILURE_PROMPT
 from prompts.task_summary_prompt import TASK_SUMMARY_PROMPT
+from prompts.link_prompt import LINK_PROMPT
 from transformers import pipeline
 from config import OK, PROGRESS, FAIL, ENDC
 from dotenv import load_dotenv
@@ -126,7 +127,7 @@ if __name__ == "__main__":
     open_gripper = api.open_gripper
     close_gripper = api.close_gripper
     task_completed = api.task_completed
-
+    trajectory_approach = api.trajectory_approach
     # Start process
     env_process = Process(
         target=run_simulation_environment,
@@ -207,6 +208,7 @@ if __name__ == "__main__":
                                 s = f.getvalue()
                                 error = False
                                 if s != "" and len(s) < 2000:
+                                    new_prompt += LINK_PROMPT
                                     new_prompt += PRINT_OUTPUT_PROMPT.replace(
                                         "[INSERT PRINT STATEMENT OUTPUT]", s
                                     )

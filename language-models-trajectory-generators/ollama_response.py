@@ -22,6 +22,7 @@ from prompts.error_correction_prompt import ERROR_CORRECTION_PROMPT
 from prompts.print_output_prompt import PRINT_OUTPUT_PROMPT
 from prompts.task_failure_prompt import TASK_FAILURE_PROMPT
 from prompts.task_summary_prompt import TASK_SUMMARY_PROMPT
+from prompts.link_prompt import LINK_PROMPT
 from transformers import pipeline
 from config import OK, PROGRESS, FAIL, ENDC
 from dotenv import load_dotenv
@@ -142,7 +143,7 @@ if __name__ == "__main__":
     open_gripper = api.open_gripper
     close_gripper = api.close_gripper
     task_completed = api.task_completed
-
+    trajectory_approach = api.trajectory_approach
     env_process = Process(
         target=run_simulation_environment,
         name="EnvProcess",
@@ -167,97 +168,122 @@ if __name__ == "__main__":
 
     messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     
-    # new_prompt = ""
+    new_prompt = ""
 
     if len(messages[-1]["content"].split("```python")) > 1:
-        print("current message:", messages[-1]["content"])
+        # print("current message:", messages[-1]["content"])
         code_block = messages[-1]["content"].split("```python")
-        print("code_block:", code_block)
+        # print("code_block:", code_block)
         block_number = 0
 
         for i,block in enumerate(code_block):
-            print(f"block {i}: ")
-            print(format_text(block))
-            print("="*20)
+            # print(f"block {i}: ")
+            # print(format_text(block))
+            # print("="*20)
             if len(block.split("```")) > 1:
                 code = block.split("```")[0]
                 block_number += 1
 
-                f = StringIO()
-                with redirect_stdout(f):
-                    exec(code)
-                s = f.getvalue()
-                print("s:", s)
-                if s != "" and len(s) < 2000:
-                    new_prompt += PRINT_OUTPUT_PROMPT.replace("[INSERT PRINT STATEMENT OUTPUT]", s)
+                try:
+                    f = StringIO()
+                    with redirect_stdout(f):
+                        exec(code)
+                        
+                except Exception: # if the code raises an error
+                    error_message = traceback.format_exc()
+                    new_prompt += ERROR_CORRECTION_PROMPT.replace(
+                        "[INSERT BLOCK NUMBER]", str(block_number)
+                    ).replace("[INSERT ERROR MESSAGE]", error_message)
                     new_prompt += "\n"
-                    error = True
-    print("finish detecting object")
+                else: # if the code runs without error
+                    s = f.getvalue()
+                    print("s:", s)
+                    if s != "" and len(s) < 2000:
+                        new_prompt = LINK_PROMPT
+                        new_prompt += PRINT_OUTPUT_PROMPT.replace("[INSERT PRINT STATEMENT OUTPUT]", s)
+                        new_prompt += "\n"
+
+    print("finish detecting object, step 1 is done")
     
     
     # 2. execute trajectory
     print("new prompt:", new_prompt)
     messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     new_prompt = ""
+    print("messages:\n",messages[-1]["content"])
     if len(messages[-1]["content"].split("```python")) > 1:
         print("current message:", messages[-1]["content"])
         code_block = messages[-1]["content"].split("```python")
-        print("code_block:", code_block)
+        # print("code_block:", code_block)
         block_number = 0
 
         for i,block in enumerate(code_block):
             print(f"block {i}: ")
+            print("="*50)
             print(format_text(block))
-            print("="*20)
+            print("="*50)
             
-            if not error:
-                if len(block.split("```")) > 1:
-                    code = block.split("```")[0]
-                    block_number += 1
+            if len(block.split("```")) > 1: # if there is python code 
+                code = block.split("```")[0]
+                block_number += 1
 
+                try:
                     f = StringIO()
                     with redirect_stdout(f):
                         exec(code)
+                except Exception: # if the code raises an error
+                    error_message = traceback.format_exc()
+                    new_prompt += ERROR_CORRECTION_PROMPT.replace(
+                        "[INSERT BLOCK NUMBER]", str(block_number)
+                    ).replace("[INSERT ERROR MESSAGE]", error_message)
+                    new_prompt += "\n"
+                else: # if the code runs without error
                     s = f.getvalue()
                     print("s:", s)
                     if s != "" and len(s) < 2000:
+                        new_prompt += LINK_PROMPT
                         new_prompt += PRINT_OUTPUT_PROMPT.replace("[INSERT PRINT STATEMENT OUTPUT]", s)
                         new_prompt += "\n"
-                        error = True
     
-    print("finish step 2")
+    print("finish step 2, execute trajectory")
     
-    # 3. execute trajectory
+    # 2. execute trajectory
     print("new prompt:", new_prompt)
     messages = models.get_chatgpt_output(client, args.language_model, new_prompt, messages, "system")
     new_prompt = ""
+    print("messages:\n",messages[-1]["content"])
     if len(messages[-1]["content"].split("```python")) > 1:
         print("current message:", messages[-1]["content"])
         code_block = messages[-1]["content"].split("```python")
-        print("code_block:", code_block)
+        # print("code_block:", code_block)
         block_number = 0
 
         for i,block in enumerate(code_block):
             print(f"block {i}: ")
+            print("="*50)
             print(format_text(block))
-            print("="*20)
+            print("="*50)
             
-            if not error:
-                if len(block.split("```")) > 1:
-                    code = block.split("```")[0]
-                    block_number += 1
+            if len(block.split("```")) > 1: # if there is python code 
+                code = block.split("```")[0]
+                block_number += 1
 
+                try:
                     f = StringIO()
                     with redirect_stdout(f):
                         exec(code)
+                except Exception: # if the code raises an error
+                    error_message = traceback.format_exc()
+                    new_prompt += ERROR_CORRECTION_PROMPT.replace(
+                        "[INSERT BLOCK NUMBER]", str(block_number)
+                    ).replace("[INSERT ERROR MESSAGE]", error_message)
+                    new_prompt += "\n"
+                else: # if the code runs without error
                     s = f.getvalue()
                     print("s:", s)
                     if s != "" and len(s) < 2000:
+                        new_prompt += LINK_PROMPT
                         new_prompt += PRINT_OUTPUT_PROMPT.replace("[INSERT PRINT STATEMENT OUTPUT]", s)
                         new_prompt += "\n"
-                        error = True
-    new_prompt=PRINT_OUTPUT_PROMPT.replace("[INSERT PRINT STATEMENT OUTPUT]", s)
-    print("finish step 3")
     
-
-
+    print("finish step 3, execute trajectory")

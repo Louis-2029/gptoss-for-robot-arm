@@ -95,16 +95,16 @@ def run_simulation_environment(args, env_connection, logger):
             elif env_connection_received[0] == ADD_TRAJECTORY_POINTS:
 
                 trajectory = env_connection_received[1]
-
+                print(f"Adding trajectory points: {trajectory}")
                 trajectory_points = [point[:3] for point in trajectory]
                 p.addUserDebugPoints(trajectory_points, [[0, 1, 1]] * len(trajectory_points), pointSize=5, lifeTime=0)
 
                 logger.info(OK + "Finished adding trajectory points to the environment!" + ENDC)
 
             elif env_connection_received[0] == EXECUTE_TRAJECTORY:
-
+                
                 trajectory = env_connection_received[1]
-
+                print(f"current executable trajectory: {trajectory}")
                 for point in trajectory:
                     robot.move(env, point[:3], np.array(robot.ee_start_orientation_e) + np.array([0, 0, point[3]]), gripper_open=robot.gripper_open, is_trajectory=True)
 

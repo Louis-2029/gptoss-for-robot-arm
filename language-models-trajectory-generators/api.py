@@ -112,8 +112,14 @@ class API:
 
     def trajectory_approach(self,position, height, orientation):
         # Move to the approach position above the canned food
-        approach_position = [position[0], position[1], height]
-        trajectory = [approach_position + [orientation]] * 100  # 100 points for smooth motion
+        # approach_position = [position[0], position[1], height]
+        if orientation > 0:
+            approach_position = [position[0]-0.01, position[1], height]
+        else:
+            approach_position = [position[0]-0.01, position[1], height]
+        trajectory = [
+            approach_position + [orientation]
+        ] * 100  # 100 points for smooth motion
         return trajectory
 
 

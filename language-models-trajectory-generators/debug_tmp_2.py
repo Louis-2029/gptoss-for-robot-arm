@@ -340,8 +340,11 @@ if __name__ == "__main__":
     ## design trajectory to pick up the canned food
     def trajectory_approach(position, height, orientation):
         # Move to the approach position above the canned food
-        approach_position = [position[0], position[1], height]
-        approach_position = [position[0]-0.04*orientation, position[1]-0.04*orientation, height]
+        # approach_position = [position[0], position[1], height]
+        if orientation > 0:
+            approach_position = [position[0]-0.015, position[1], height]
+        else:
+            approach_position = [position[0]-0.015, position[1], height]
         trajectory = [
             approach_position + [orientation]
         ] * 100  # 100 points for smooth motion
@@ -363,13 +366,16 @@ if __name__ == "__main__":
     open_gripper()
     execute_trajectory(trajectory_1)
 
-    def trajectory_lower(position, target_height, orientation):
-        # Move down to the target height to grasp the canned food
-        lower_position = [position[0], position[1], target_height]
-        lower_position = [position[0]-0.04*orientation, position[1]-0.04*orientation, target_height]
+    def trajectory_lower(position, height, orientation):
+        # Move to the approach position above the canned food
+        # approach_position = [position[0], position[1], height]
+        if orientation > 0:
+            approach_position = [position[0]-0.015, position[1], height]
+        else:
+            approach_position = [position[0]-0.015, position[1], height]
         trajectory = [
-            lower_position + [orientation]
-        ] * 100  # 2000 points for smoother motion
+            approach_position + [orientation]
+        ] * 100  # 100 points for smooth motion
         return trajectory
 
     target_height = object_height

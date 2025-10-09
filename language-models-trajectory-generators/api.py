@@ -100,6 +100,7 @@ class API:
 
 
 
+
     def execute_trajectory(self, trajectory):
 
         self.logger.info(PROGRESS + "Adding trajectory points to the environment..." + ENDC)
@@ -110,16 +111,17 @@ class API:
 
         self.trajectory_length += len(trajectory)
 
-    def trajectory_approach(self,position, height, orientation):
+    def trajectory_approach(self,position, height, orientation, adj_x=0, adj_y=0, motion_points=100):
         # Move to the approach position above the canned food
         # approach_position = [position[0], position[1], height]
         if orientation > 0:
             approach_position = [position[0]-0.01, position[1], height]
         else:
             approach_position = [position[0]+0.01, position[1], height]
+        approach_position = [position[0]+adj_x, position[1]+adj_y, height]
         trajectory = [
             approach_position + [orientation]
-        ] * 300
+        ] * motion_points
         return trajectory
 
 

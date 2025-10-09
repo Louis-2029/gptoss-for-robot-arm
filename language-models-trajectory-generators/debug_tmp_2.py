@@ -118,6 +118,7 @@ if __name__ == "__main__":
     api = API(args, main_connection, logger, client, langsam_model, xmem_model, device)
 
     detect_object = api.detect_object
+    trajectory_approach=api.trajectory_approach
     execute_trajectory = api.execute_trajectory
     open_gripper = api.open_gripper
     close_gripper = api.close_gripper
@@ -338,16 +339,17 @@ if __name__ == "__main__":
     # end detect_object
 
     ## design trajectory to pick up the canned food
-    def trajectory_approach(position, height, orientation):
+    def trajectory_approach(position, height, orientation, adj_x=0,adj_y=0,motion_points=100):
         # Move to the approach position above the canned food
         # approach_position = [position[0], position[1], height]
         if orientation > 0:
-            approach_position = [position[0]-0.015, position[1], height]
+            approach_position = [position[0]-0.01, position[1], height]
         else:
-            approach_position = [position[0]-0.015, position[1], height]
+            approach_position = [position[0]+0.01, position[1], height]
+        approach_position = [position[0]+adj_x, position[1]+adj_y, height]
         trajectory = [
             approach_position + [orientation]
-        ] * 100  # 100 points for smooth motion
+        ] * motion_points
         return trajectory
 
     # Define the position of the canned food and the approach height
@@ -361,30 +363,50 @@ if __name__ == "__main__":
     # orientation=70*math.pi/180 # change degree to radian
     # Generate the trajectory for the approach
     trajectory_1 = trajectory_approach(
-        canned_food_position, approach_height, orientation
+        canned_food_position, approach_height, orientation,
     )
-    open_gripper()
+
     execute_trajectory(trajectory_1)
 
-    def trajectory_lower(position, height, orientation):
-        # Move to the approach position above the canned food
-        # approach_position = [position[0], position[1], height]
-        if orientation > 0:
-            approach_position = [position[0]-0.015, position[1], height]
-        else:
-            approach_position = [position[0]-0.015, position[1], height]
-        trajectory = [
-            approach_position + [orientation]
-        ] * 100  # 100 points for smooth motion
-        return trajectory
+    # fine-tune the position
+    adj_x = eval(input("enter adj_x, increasing to the right:"))
+    adj_y = eval(input("enter adj_y, increasing away from you:"))
+    open_gripper()
+
+    trajectory_adj = trajectory_approach(
+        canned_food_position, approach_height, orientation, adj_x, adj_y
+    )
+
+    execute_trajectory(trajectory_adj)
+
+    # def trajectory_lower(position, height, orientation):
+    #     # Move to the approach position above the canned food
+    #     # approach_position = [position[0], position[1], height]
+    #     if orientation > 0:
+    #         approach_position = [position[0]-0.015, position[1], height]
+    #     else:
+    #         approach_position = [position[0]-0.015, position[1], height]
+    #     trajectory = [
+    #         approach_position + [orientation]
+    #     ] * 100  # 100 points for smooth motion
+    #     return trajectory
 
     target_height = object_height
-    trajectory_2 = trajectory_lower(canned_food_position, target_height, orientation)
+    trajectory_2 = trajectory_approach(
+        canned_food_position, target_height, orientation, adj_x, adj_y
+    )
     execute_trajectory(trajectory_2)
 
     close_gripper()
-    lift_height = object_height + 0.4  
+    lift_height = object_height + 0.3
     trajectory_3 = trajectory_approach(
-        canned_food_position, approach_height, orientation
+        canned_food_position, lift_height, orientation, adj_x, adj_y, motion_points=1000
     )
     execute_trajectory(trajectory_3)
+
+    # check whether the object is grabbed successfully
+
+
+    logger.info(OK + "FINISHED TASK!" + ENDC)
+    api.command="pick up the canned food"
+    api.task_completed()

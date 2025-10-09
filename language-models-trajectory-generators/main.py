@@ -29,6 +29,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import time
+
 # clear GPU memory
 from utils import clear_gpu_memory, clear_image, format_text
 
@@ -106,7 +108,7 @@ if __name__ == "__main__":
 
     # API set-up
     # check whether it is gpt-oss
-    use_gpt_oss = args.language_model == "gpt-oss"
+    # use_gpt_oss = args.language_model == "gpt-oss"
     # pipe=None
 
     # if use_gpt_oss:
@@ -141,6 +143,8 @@ if __name__ == "__main__":
 
     # User input
     # command = input("Enter a command: ")
+    time_start=time.time()
+    print(f"start time: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time_start))}")
     command = "pick up the canned food"
     api.command = command
 
@@ -275,6 +279,9 @@ if __name__ == "__main__":
                     error = False
 
         logger.info(OK + "FINISHED TASK!" + ENDC)
+        time_end=time.time()
+        print(f"end time: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time_end))}")
+        print(f"total time: {time_end-time_start:.2f} seconds")
 
         new_prompt = input("Enter a command: ")
 

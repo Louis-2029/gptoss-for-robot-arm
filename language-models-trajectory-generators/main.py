@@ -154,7 +154,8 @@ if __name__ == "__main__":
     messages = []
 
     error = False
-
+    current_height = 0
+    # print("current height: ", current_height)
     new_prompt = MAIN_PROMPT.replace(
         "[INSERT EE POSITION]", str(config.ee_start_position)
     ).replace("[INSERT TASK]", command)
@@ -165,7 +166,7 @@ if __name__ == "__main__":
     messages = models.get_chatgpt_output(
         client, args.language_model, new_prompt, messages, "system"
     )
-    clear_gpu_memory()
+    # clear_gpu_memory()
     clear_image()
     # print(messages)
     # print(len(messages[-1]["content"]))
@@ -174,10 +175,18 @@ if __name__ == "__main__":
     while True:
 
         while not api.completed_task:
+            # test whether can is lifted
+            # print("current height: ", current_height)
+            # if current_height > 0.2:
+            #     error = False
+            #     api.completed_task = True
+            #     api.failed_task = False
+            #     task_completed()
+            #     break
             messages=models.get_chatgpt_output(
                 client, args.language_model, new_prompt, messages, "system"
             )
-            print(f"current prompt:\n{format_text(new_prompt)}")
+            # print(f"current prompt:\n{format_text(new_prompt)}")
             new_prompt = ""
             # if len(messages[-1]["content"].split("```python")) <= 1:
             #     print("No code generated. Please try again.")
@@ -218,7 +227,15 @@ if __name__ == "__main__":
                                     )
                                     new_prompt += "\n"
                                     error = True
-
+            # test whether can is lifted
+            # current_height = detect_object("canned food")[0][2]
+            # if current_height > 0.2:
+            #     print("current height: ", current_height)
+            #     error=False
+            #     api.completed_task = True
+            #     api.failed_task = False
+            #     task_completed()
+            #     break
             if error:
 
                 api.completed_task = False

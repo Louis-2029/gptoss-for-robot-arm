@@ -92,6 +92,7 @@ OPEN_GRIPPER = 5
 CLOSE_GRIPPER = 6
 TASK_COMPLETED = 7
 RESET_ENVIRONMENT = 8
+SAVE_IMAGE_WITH_NAME = 9
 
 # Paths
 rgb_image_wrist_path = "./images/rgb_image_wrist.png"

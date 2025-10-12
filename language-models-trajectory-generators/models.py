@@ -107,8 +107,8 @@ def get_chatgpt_output(
     client, model, new_prompt, messages, role, file=sys.stdout
 ):
 
-    print(role + ":", file=file)
-    print(new_prompt, file=file)
+    # print(role + ":", file=file)
+    # print(new_prompt, file=file)
     messages.append({"role": role, "content": new_prompt})
 
     # openai model, e.g. gpt-4o, gpt-4-turbo

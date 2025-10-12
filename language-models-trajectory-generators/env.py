@@ -5,7 +5,9 @@ import time
 import config
 from robot import Robot
 from config import OK, PROGRESS, FAIL, ENDC
-from config import CAPTURE_IMAGES, ADD_BOUNDING_CUBES, ADD_TRAJECTORY_POINTS, EXECUTE_TRAJECTORY, OPEN_GRIPPER, CLOSE_GRIPPER, TASK_COMPLETED, RESET_ENVIRONMENT
+from config import (CAPTURE_IMAGES, ADD_BOUNDING_CUBES, ADD_TRAJECTORY_POINTS, EXECUTE_TRAJECTORY,
+                    OPEN_GRIPPER, CLOSE_GRIPPER, TASK_COMPLETED, RESET_ENVIRONMENT, SAVE_IMAGE_WITH_NAME)
+from PIL import Image
 
 class Environment:
 
@@ -54,7 +56,7 @@ def run_simulation_environment(args, env_connection, logger):
 
     env_connection_message = OK + "Finished setting up environment!" + ENDC
     env_connection.send([env_connection_message])
-
+    # save_last_pybullet_image("./experiment_result/image/test_start.png")
     while True:
 
         if env_connection.poll():
@@ -102,7 +104,7 @@ def run_simulation_environment(args, env_connection, logger):
                 logger.info(OK + "Finished adding trajectory points to the environment!" + ENDC)
 
             elif env_connection_received[0] == EXECUTE_TRAJECTORY:
-                
+
                 trajectory = env_connection_received[1]
                 print(f"current executable trajectory: {trajectory[0]}...")
                 for point in trajectory:
@@ -141,6 +143,7 @@ def run_simulation_environment(args, env_connection, logger):
 
                 env_connection_message = OK + "Finished executing all generated trajectories!" + ENDC
                 env_connection.send([env_connection_message])
+                # save_last_pybullet_image()
 
             elif env_connection_received[0] == RESET_ENVIRONMENT:
 
@@ -153,5 +156,48 @@ def run_simulation_environment(args, env_connection, logger):
 
                 env_connection_message = OK + "Finished resetting environment!" + ENDC
                 env_connection.send([env_connection_message])
+            elif env_connection_received[0] == SAVE_IMAGE_WITH_NAME:
+
+                filename = env_connection_received[1]
+                save_last_pybullet_image(filename=filename)
+                env_connection_message = OK + f"Finished saving image as {filename}!" + ENDC
+                env_connection.send([env_connection_message])
 
         env.update()
+
+
+def save_last_pybullet_image(filename="last_image.png", width=640, height=480):
+    view_matrix = p.computeViewMatrixFromYawPitchRoll(
+        cameraTargetPosition=[0, 0, 0],
+        distance=1.5,
+        yaw=50,
+        pitch=-35,
+        roll=0,
+        upAxisIndex=2,
+    )
+
+    projection_matrix = p.computeProjectionMatrixFOV(
+        fov=60,
+        aspect=width / height,
+        nearVal=0.1,
+        farVal=100,
+    )
+
+    img_arr = p.getCameraImage(
+        width=width,
+        height=height,
+        viewMatrix=view_matrix,
+        projectionMatrix=projection_matrix,
+        renderer=p.ER_BULLET_HARDWARE_OPENGL,  # or p.ER_TINY_RENDERER
+    )
+
+    # img_arr[2] is the color image (BGRA)
+    img_data = img_arr[2]  # raw image data, BGRA format
+
+    # Convert to proper numpy array with uint8 type
+    rgb_array = np.reshape(np.uint8(img_data), (height, width, 4))[:, :, :3]  # Drop alpha
+    # rgb_array = rgb_array[:, :, ::-1]  # BGR → RGB
+
+    image = Image.fromarray(rgb_array)
+    image.save(filename)
+    print(f"✅ Saved PyBullet image to: {filename}")

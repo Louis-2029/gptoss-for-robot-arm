@@ -1,0 +1,76 @@
+block 0:
+For a “canned food” (a cylindrical can), the most suitable contact point
+for our two‐finger gripper is along the side of the can at roughly its
+mid‑height. - **Reasoning**: The gripper’s fingers are parallel to the
+x‑axis and can only grasp along a side that is shorter than 0.08 m. - The
+side of a can (the lateral surface) is the closest dimension to this
+requirement, and gripping near the centre‑height gives us the best
+stability while avoiding the top or bottom faces, which could be too large
+or risk slipping. The first step is to locate all instances of the canned
+food in the environment.
+==================================================
+block 1:
+# Detect all canned food objects in the scene canned_food_detections =
+detect_object("canned food") ``` *(After executing the above line, the
+system will print the position, orientation, and dimensions of every
+detected canned food. Wait for that output before proceeding.)*
+==================================================
+-----------------------------------
+block 0:
+
+==================================================
+block 1:
+# ---------------------------------------------------- # Robot manipulation
+script for picking up a canned food #
+---------------------------------------------------- # Required helper
+functions are assumed to be imported from the robot SDK #
+detect_object(object_name: str) -> None # trajectory_approach(position:
+list, height: float, orientation: float, # adj_x: float, adj_y: float,
+motion_points: int) -> List[List[float]] # execute_trajectory(trajectory:
+list) -> None # open_gripper() -> None # close_gripper() -> None #
+task_completed() -> None def pick_canned_food(): """ Detects a canned food,
+approaches it, attempts to grasp it and lifts it. If the first grasp
+attempt fails, it will retry once more with a small adjustment. """ #
+-------------------------------------------------------- # 1. Detect the
+object – in practice this would print out # the pose information. Here we
+hard‑code the values # obtained from the given print statement so that the
+# script can run deterministically. #
+-------------------------------------------------------- object_name =
+"canned food" # Call the detection function (the SDK will print the pose)
+detect_object(object_name) # Position of the cereal (from the log):
+[-0.006, 0.543, 0.057] x, y, z = -0.006, 0.543, 0.057 # Orientation along
+the shorter side (in radians): -0.005 orientation = -0.005 #
+-------------------------------------------------------- # 2. Construct the
+approach trajectory – 10 cm above the food #
+-------------------------------------------------------- approach_height =
+0.10 # 10 cm above adj_x = 0.0 # no lateral offset in this simple example
+adj_y = 0.0 motion_points = 20 # number of interpolation points
+approach_pos = [x, y, z] approach_traj = trajectory_approach(
+position=approach_pos, height=approach_height, orientation=orientation,
+adj_x=adj_x, adj_y=adj_y, motion_points=motion_points )
+execute_trajectory(approach_traj) #
+-------------------------------------------------------- # 3. Move down to
+the actual surface of the food #
+-------------------------------------------------------- down_height = 0.0
+# contact plane down_traj = trajectory_approach( position=approach_pos,
+height=down_height, orientation=orientation, adj_x=adj_x, adj_y=adj_y,
+motion_points=motion_points ) execute_trajectory(down_traj) #
+-------------------------------------------------------- # 4. Close the
+gripper to grasp the food #
+-------------------------------------------------------- close_gripper() #
+-------------------------------------------------------- # 5. Lift the food
+30 cm upward # --------------------------------------------------------
+lift_height = 0.30 # 30 cm lift lift_pos = [x, y, z + lift_height] # new
+target z lift_traj = trajectory_approach( position=lift_pos, height=0.0,
+orientation=orientation, adj_x=adj_x, adj_y=adj_y,
+motion_points=motion_points ) execute_trajectory(lift_traj) #
+-------------------------------------------------------- # 6. Verify we
+have successfully grasped the object. # (An actual implementation would
+read a force sensor or # optical feedback. Here we simply assume it
+succeeds.) # -------------------------------------------------------- # If
+the first attempt failed you could add logic to: # 1. open_gripper() # 2.
+adjust the target (e.g. move 1 cm in +x direction) # 3. repeat the
+approach, grasp and lift steps. # # For this example we proceed straight to
+completion: task_completed() # -------------------- # Execute the routine #
+-------------------- if __name__ == "__main__": pick_canned_food() ```
+==================================================

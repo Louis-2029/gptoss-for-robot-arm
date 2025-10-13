@@ -1,7 +1,11 @@
+import os
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+
 import math
 import openai
 import torch
-import os
+
+
 import sys
 import argparse
 import traceback
@@ -38,6 +42,7 @@ sys.path.append("./XMem/")
 print = functools.partial(print, flush=True)
 
 from XMem.model.network import XMem
+
 
 # set default arguments for parser
 sys.argv = ["program_name", "-lm", "gpt-oss", "-r", "sawyer", "-m", "default"]
@@ -88,6 +93,8 @@ if __name__ == "__main__":
     if torch.cuda.is_available():
         logger.info("Using GPU.")
         device = torch.device("cuda")
+        print("Visible GPUs:", torch.cuda.device_count())
+        print("GPU Name:", torch.cuda.get_device_name(0))
     else:
         logger.info("CUDA not available. Please connect to a GPU instance if possible.")
         device = torch.device("cpu")

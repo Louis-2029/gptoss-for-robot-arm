@@ -128,8 +128,8 @@ class API:
             approach_position = [position[0]-0.01, position[1], height]
         else:
             approach_position = [position[0]+0.01, position[1], height]
-        # approach_position = [position[0]+adj_x, position[1]+adj_y, height]
-        approach_position = [position[0] - 0.015, position[1] - 0.01, height]
+        approach_position = [position[0]+adj_x, position[1]+adj_y, height]
+        # approach_position = [position[0] - 0.015, position[1] - 0.01, height]
         trajectory = [
             approach_position + [orientation]
         ] * motion_points

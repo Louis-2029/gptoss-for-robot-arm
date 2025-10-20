@@ -24,4 +24,5 @@ pip install accelerate ipykernel ipywidgets
 ## set openai api key
 touch .env (win: type nul > .env)
 OPENAI_API_KEY = ""
+
 ## install ollama

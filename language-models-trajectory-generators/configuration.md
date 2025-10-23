@@ -4,9 +4,10 @@ conda activate LLM_traj
 git clone --recurse-submodules https://github.com/kwonathan/language-models-trajectory-generators.git;
 
 [//]: # (if XMem submodule not cloned)
-cd language-models-trajectory-generators/XMem;
+cd language-models-trajectory-generators;
 git clone https://github.com/hkchengrex/XMem.git
 cd XMem
+
 rm -rf .git (windows: rmdir /s /q .git)
 
 

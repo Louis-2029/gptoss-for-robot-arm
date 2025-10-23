@@ -1,3 +1,4 @@
+## responsibilities
 Yi will support algorithm development and
 software integration for real-time medical robotic systems, with a focus on computer vision, digital twins, and natural
 language processing. 
@@ -7,3 +8,6 @@ computer vision, and control algorithms, as well as integrating software compone
 Sahu.
 
 Specifically, focus on creating a natural language interface that allows surgeons to control an ENT surgical robotic systems using spoken commands
+
+## stage 1 work
+Reproduce `Language Models as Zero-Shot Trajectory Generators` work, from https://github.com/kwonathan/language-models-trajectory-generators

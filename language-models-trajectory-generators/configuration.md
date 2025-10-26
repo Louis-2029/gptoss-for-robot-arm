@@ -26,3 +26,6 @@ touch .env (win: type nul > .env)
 OPENAI_API_KEY = ""
 
 ## install ollama
+
+
+## install cuda

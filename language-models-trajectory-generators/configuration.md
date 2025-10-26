@@ -13,6 +13,8 @@ rm -rf .git (windows: rmdir /s /q .git)
 
 cd language-models-trajectory-generators;
 pip install -r requirements.txt;
+pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu128 (if in windows)
+test by: python -c "import torch; print(torch.version.cuda)"(if in windows)
 pip install -U git+https://github.com/luca-medeiros/lang-segment-anything.git;
 mkdir XMem/saves; (windows: mkdir XMem\saves)
 mkdir -p images/trajectory; (windows: mkdir images\trajectory)
@@ -28,5 +30,3 @@ OPENAI_API_KEY = ""
 
 ## install ollama
 
-
-## install cuda

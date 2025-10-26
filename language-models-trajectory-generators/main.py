@@ -170,9 +170,14 @@ if __name__ == "__main__":
     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
 
     # edit models.get_chatgpt_output to support gpt-oss
+    t_gpt_start = time.time()
+    print(f"gpt start time: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_gpt_start))}")
     messages = models.get_chatgpt_output(
         client, args.language_model, new_prompt, messages, "system"
     )
+    t_gpt_end = time.time()
+    print(f"gpt end time: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(t_gpt_end))}")
+    print(f"gpt total time: {t_gpt_end - t_gpt_start:.2f} seconds")
     # clear_gpu_memory()
     clear_image()
     # print(messages)

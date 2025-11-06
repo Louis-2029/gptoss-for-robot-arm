@@ -205,6 +205,7 @@ if __name__ == "__main__":
             #     print("No code generated. Please try again.")
             #     continue
             # check whether the code is working
+            print(messages[-1]["content"])
             if len(messages[-1]["content"].split("```python")) > 1:
 
                 code_block = messages[-1]["content"].split("```python")
@@ -234,7 +235,7 @@ if __name__ == "__main__":
                                 s = f.getvalue()
                                 error = False
                                 print("current code output:\n", format_text(s))
-                                if s != "" and len(s) < 200:
+                                if s != "" and len(s) < 2000:
                                     new_prompt += LINK_PROMPT
                                     new_prompt += PRINT_OUTPUT_PROMPT.replace(
                                         "[INSERT PRINT STATEMENT OUTPUT]", s

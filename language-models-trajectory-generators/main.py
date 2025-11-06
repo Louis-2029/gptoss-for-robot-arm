@@ -1,4 +1,5 @@
 import os
+# set only one GPU as visible
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
 import math
@@ -232,7 +233,8 @@ if __name__ == "__main__":
                             else:
                                 s = f.getvalue()
                                 error = False
-                                if s != "" and len(s) < 2000:
+                                print("current code output:\n", format_text(s))
+                                if s != "" and len(s) < 200:
                                     new_prompt += LINK_PROMPT
                                     new_prompt += PRINT_OUTPUT_PROMPT.replace(
                                         "[INSERT PRINT STATEMENT OUTPUT]", s
@@ -248,10 +250,13 @@ if __name__ == "__main__":
             #     api.failed_task = False
             #     task_completed()
             #     break
+
+            # code is working, but task failed
             if error:
 
                 api.completed_task = False
                 api.failed_task = False
+
             # code is not working, modify it
             if not api.completed_task:
 
@@ -270,7 +275,7 @@ if __name__ == "__main__":
                     messages = models.get_chatgpt_output(
                         client, args.language_model, new_prompt, messages, "user"
                     )
-                    clear_gpu_memory()
+                    # clear_gpu_memory()
                     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
                     logger.info(PROGRESS + "RETRYING TASK..." + ENDC)
@@ -299,10 +304,11 @@ if __name__ == "__main__":
                 else:
 
                     logger.info(PROGRESS + "Generating ChatGPT output..." + ENDC)
+                    new_prompt = LINK_PROMPT if new_prompt == "" else new_prompt
                     messages = models.get_chatgpt_output(
                         client, args.language_model, new_prompt, messages, "user"
                     )
-                    clear_gpu_memory()
+                    # clear_gpu_memory()
                     logger.info(OK + "Finished generating ChatGPT output!" + ENDC)
 
                     error = False

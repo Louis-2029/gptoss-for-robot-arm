@@ -15,8 +15,11 @@ basic procedure:
 3.move down to the object
 4.close the gripper
 5.move up 30 cm
+6.call task_completed
 Detect whether the object is grabbed successfully, if yes, call task_completed() to finish the task, 
 if not, open the gripper, and adjust the position slightly, then move down to the object again, and close the gripper again
+
+If you think you already finish the task, just generate text without code
 
 Note: 
 1. execute_trajectory function takes an input of list, where each element is a list of length 4 instead of 3.

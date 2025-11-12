@@ -11,7 +11,7 @@ Move to the approach position above the canned food and height, with certain ori
 basic procedure:
 1.detect the object, get the position, (x,y,z), and the orientation along shorter side
 2.move to the approach position 10cm above the object, namely (x, y, z+0.1)
-3.adjust 
+3.adjust slightly on x,y axis, if needed
 3.move down to the object
 4.close the gripper
 5.move up 30 cm

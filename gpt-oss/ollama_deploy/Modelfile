@@ -1,4 +1,0 @@
-FROM gpt-oss-20b
-SYSTEM "You are a helpful assistant specialized in TypeScript development. Provide well-documented code examples."
-PARAMETER temperature 0.3
-PARAMETER num_ctx 4096

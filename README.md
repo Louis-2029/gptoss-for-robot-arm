@@ -1,41 +1,51 @@
-## responsibilities
 In this new branch, a new problem is defined as here:
 ```text
 In a simulation environment, there is a robot holding a camera and two canned food items. Currently the camera is looking at the first canned food and we want the camera to look at the second canned food.
 ```
 
-
-
-## stage 1 work
-Reproduce `Language Models as Zero-Shot Trajectory Generators` work, from https://github.com/kwonathan/language-models-trajectory-generators
-
-### environment setup
-```bash 
-conda create -n LLM_traj python=3.11 -y
-conda activate LLM_traj
-
-git clone --recurse-submodules https://github.com/kwonathan/language-models-trajectory-generators.git;
-cd language-models-trajectory-generators;
-pip install -r requirements.txt;
-pip install -U git+https://github.com/luca-medeiros/lang-segment-anything.git;
-mkdir XMem/saves;
-mkdir -p images/trajectory;
+## initialize
+```bash
+touch .env
+OPENAI_API_KEY=""
+cd language-model-trajectory-generation
+mkdir XMem/saves
+mkdir -p images/trajectory
 wget -P XMem/saves https://github.com/hkchengrex/XMem/releases/download/v1.0/XMem.pth
 
-pip install numpy==1.26.2 torch==2.3.1 torchvision==0.18.1
 ```
 
-environment file
-## set openai api key
-touch .env (win: type nul > .env)
-OPENAI_API_KEY = ""
+# Simulation Environment 
 
-## install and config ollama
-install ollama from https://ollama.com/download
-ollama pull gpt-oss:20b
+## Environment ground plane
+path: ~/language-model-trajectory-generation/env.py
+```python
+import pybullet_data,os
+urdf_path = pybullet_data.getDataPath() # '/home/ylu174/Anaconda3/envs/LLM_traj/lib/python3.11/site-packages/pybullet_data'
+os.listdir(urdf_path)
 
-gitignore file
-```text
-/language-models-trajectory-generators/XMem/saves/XMem.pth
-/language-models-trajectory-generators-origin/XMem/saves/XMem.pth
 ```
+We can change the floor by modifying the urdf file here.
+
+## objects
+### first object: master_chef_can
+path: "~/language-model-trajectory-generation/ycb_assets/002_master_chef_can.urdf"
+
+initial position: [-0.1, 0.6, 0.1]
+
+image: 
+
+<img src="./language-models-trajectory-generators/ycb_assets/002_master_chef_can/google_16k/texture_map.png" alt="master_chef_can" width="200" height="200"/>
+
+### second object: cracker_box
+path: "~/language-model-trajectory-generation/ycb_assets/003_cracker_box.urdf"
+
+initial position: [-0.1, 0.6, 0.1]
+
+image: [0.1, -0.3, 0.3]
+
+<img src="./language-models-trajectory-generators/ycb_assets/003_cracker_box/google_16k/texture_map.png" alt="master_chef_can" width="200" height="200"/>
+
+## Robot
+remain the same as the sawyer robot in the original code
+
+path: "./language-models-trajectory-generators/sawyer_robot/sawyer_description/urdf/sawyer.urdf"

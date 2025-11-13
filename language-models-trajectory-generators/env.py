@@ -19,9 +19,16 @@ class Environment:
 
         p.resetDebugVisualizerCamera(config.camera_distance, config.camera_yaw, config.camera_pitch, config.camera_target_position)
 
-        object_start_position = config.object_start_position
-        object_start_orientation_q = p.getQuaternionFromEuler(config.object_start_orientation_e)
-        object_model = p.loadURDF("ycb_assets/002_master_chef_can.urdf", object_start_position, object_start_orientation_q, useFixedBase=False, globalScaling=config.global_scaling)
+        # first canned food-master chef can
+        object_start_position = config.object_start_position_1
+        object_start_orientation_q = p.getQuaternionFromEuler(config.object_start_orientation_e_1)
+        p.loadURDF("ycb_assets/002_master_chef_can.urdf", object_start_position, object_start_orientation_q, useFixedBase=False, globalScaling=config.global_scaling)
+
+        # second canned food-cracker box
+        object_start_position = config.object_start_position_2
+        object_start_orientation_q = p.getQuaternionFromEuler(config.object_start_orientation_e_2)
+        p.loadURDF("ycb_assets/003_cracker_box.urdf", object_start_position, object_start_orientation_q,
+                   useFixedBase=False, globalScaling=config.global_scaling)
 
         if self.mode == "default":
 
@@ -46,7 +53,8 @@ def run_simulation_environment(args, env_connection, logger):
     # physics_client = p.connect(p.DIRECT) # Use this for non-graphical version
     p.setAdditionalSearchPath(pybullet_data.getDataPath())
     p.setGravity(0, 0, -9.81)
-    plane = p.loadURDF("plane.urdf")
+    p.loadURDF("plane.urdf")
+    # p.loadURDF("plane_transparent.urdf")
 
     env = Environment(args)
     env.load()

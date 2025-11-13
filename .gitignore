@@ -206,6 +206,9 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+# test files
+language-models-trajectory-generators/test.py
+
 # IDE files
 .vscode/
 .idea/

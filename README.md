@@ -3,6 +3,12 @@ In this new branch, a new problem is defined as here:
 In a simulation environment, there is a robot holding a camera and two canned food items. Currently the camera is looking at the first canned food and we want the camera to look at the second canned food.
 ```
 
+specific task: Implement the whole process
+
+Camera direction: defined as right below the gripper(top view), like the following:
+
+<img src="./language-models-trajectory-generators/top_view.png" alt="camera_direction" width="200" height="200"/>
+
 ## initialize
 ```bash
 touch .env
@@ -45,7 +51,7 @@ image:
 ### second object: cracker_box
 path: "~/language-model-trajectory-generation/ycb_assets/003_cracker_box.urdf"
 
-initial position: [-0.1, 0.6, 0.1]
+initial position: [0.2, 0.4, 0.1]
 
 image: [0.1, -0.3, 0.3]
 
@@ -58,10 +64,27 @@ path: "./language-models-trajectory-generators/sawyer_robot/sawyer_description/u
 
 initial position: together with the first canned food(master_chef_can) at [-0.1, 0.6, 0.55]
 
+## Camera
+it is in the same camera setting as the original code
+
+head_camera_position = [0.0, 1.2, 0.6]
+
+head_camera_orientation_e = [0.0, 3 / 4.5 * math.pi, -math.pi / 2]
+
+camera_distance = 0.8
+
+camera_yaw = 225.0
+
+camera_pitch = -30.0
+
+camera_target_position = [0.0, 0.6, 0.3]
+
+wrist_camera_offset_sawyer = 0.125
+
 # Experiments
 command: "switch from right above the `master chef can` to right above the `cracker box`"
 
-success rate: 
+success rate: 80%(8/10)
 
 success figure:
 

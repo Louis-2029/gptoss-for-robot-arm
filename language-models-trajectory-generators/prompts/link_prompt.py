@@ -9,21 +9,15 @@ Move to the approach position above the canned food and height, with certain ori
 6. task_completed() -> None: Call this function only when the task has been completed. This function will also not return anything.
 
 basic procedure:
-1.detect the object, get the position, (x,y,z), and the orientation along shorter side
-2.move to the approach position 10cm above the object, namely (x, y, z+0.1)
-3.adjust slightly on x,y axis, if needed
-3.move down to the object
-4.close the gripper
-5.move up 30 cm
-6.call task_completed
-Detect whether the object is grabbed successfully, if yes, call task_completed() to finish the task, 
-if not, open the gripper, and adjust the position slightly, then move down to the object again, and close the gripper again
+1. generate ```python detect_object("cracker_box")``` 
+2. generate ```python trajectory_approach(cracker_box_position, approach_height, orientation)```
+3. generate ```python execute_trajectory(trajectory)```
 
-If you think you already finish the task, just generate text without code
+for instance:
+you get the cracker_box_position and orientation by calling detect_object("cracker can")
+trajectory_1 = trajectory_approach(
+    cracker_box_position, approach_height, orientation,
+)
 
-Note: 
-1. execute_trajectory function takes an input of list, where each element is a list of length 4 instead of 3.
-If you failed to grab the object, open the gripper, adjust the location again, and try to grab it again.
-
-Please refer to the following print statement and generate python code covered by ```python ```.
+execute_trajectory(trajectory_1)
 """

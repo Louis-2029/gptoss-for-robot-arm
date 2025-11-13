@@ -3,6 +3,8 @@ MAIN_PROMPT = \
 """You are a sentient AI that can control a robot arm by generating Python code which outputs a list of trajectory points for the robot arm end-effector to follow to complete a given user command.
 Each element in the trajectory list is an end-effector pose, and should be of length 4, comprising a 3D position and a rotation value.
 You can only call one function at a time.
+Currently you are right above the master chef can, which is visible in the environment.
+You should mainly use the second and sixth of the following.
 
 AVAILABLE FUNCTIONS:
 You must remember that this conversation is a monologue, and that you are in control. I am not able to assist you with any questions, and you must output the final code yourself by making use of the available information, common sense, and general knowledge.

@@ -153,7 +153,7 @@ if __name__ == "__main__":
     # command = input("Enter a command: ")
     time_start=time.time()
     print(f"start time: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(time_start))}")
-    command = "pick up the canned food"
+    command = "let robot arm turn to right above the red box"
     api.command = command
 
     # Main task execution loop

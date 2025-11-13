@@ -1,5 +1,4 @@
 import math
-import random
 
 # Simulation
 control_dt = 1. / 240.
@@ -34,18 +33,18 @@ base_start_position_franka = [0.0, 0.0, 0.0]
 base_start_orientation_e_franka = [0.0, 0.0, math.pi / 2]
 joint_start_positions_franka = [0.0, 0.0, 0.0, -1.5708, 0.0, 1.8675, 0.0, 0.04, 0.04]
 
-ee_start_position = [0.0, 0.6, 0.55]
+ee_start_position = [-0.1, 0.6, 0.55]
 ee_start_orientation_e = [0.0, math.pi, -math.pi / 2]
 
-# canned food 1
+# canned food 1-master
 # object_start_position = [random.uniform(-0.2, 0.2), random.uniform(0.4, 0.8), 0.1]
 object_start_position_1 = [-0.1, 0.6, 0.1]
 object_start_orientation_e_1 = [0.0, 0.0, math.pi/3]
 
-# canned food 2
+# canned food 2-cracker box
 # object_start_position = [random.uniform(-0.2, 0.2), random.uniform(0.4, 0.8), 0.1]
-object_start_position_2 = [0.1, -0.3, 0.3]
-object_start_orientation_e_2 = [0.0, 0.0, -math.pi/2]
+object_start_position_2 = [0.2, 0.4, 0.1]
+object_start_orientation_e_2 = [0.0, 0.0, -math.pi / 6]
 
 global_scaling = 0.08
 

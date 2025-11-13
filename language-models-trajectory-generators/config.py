@@ -10,9 +10,7 @@ rel_tol = 1e-4
 abs_tol = 0.0
 
 # Robots
-# gripper_goal_position_open_sawyer = 0.2
-gripper_goal_position_open_sawyer = 0.1
-# gripper_goal_position_closed_sawyer = 1.0
+gripper_goal_position_open_sawyer = 0.2
 gripper_goal_position_closed_sawyer = 1.0
 arm_movement_force_sawyer = 5 * 240
 gripper_movement_force_sawyer = 1000
@@ -92,7 +90,6 @@ OPEN_GRIPPER = 5
 CLOSE_GRIPPER = 6
 TASK_COMPLETED = 7
 RESET_ENVIRONMENT = 8
-SAVE_IMAGE_WITH_NAME = 9
 
 # Paths
 rgb_image_wrist_path = "./images/rgb_image_wrist.png"

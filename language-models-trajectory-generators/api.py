@@ -1,18 +1,14 @@
-import math
-import sys
-
 import numpy as np
+import sys
 import torch
-from PIL import Image
-
+import math
 import config
 import models
 import utils
-from config import CAPTURE_IMAGES, ADD_BOUNDING_CUBES, ADD_TRAJECTORY_POINTS, EXECUTE_TRAJECTORY, OPEN_GRIPPER, \
-    CLOSE_GRIPPER, TASK_COMPLETED, RESET_ENVIRONMENT
-from config import OK, PROGRESS, ENDC
+from PIL import Image
 from prompts.success_detection_prompt import SUCCESS_DETECTION_PROMPT
-
+from config import OK, PROGRESS, FAIL, ENDC
+from config import CAPTURE_IMAGES, ADD_BOUNDING_CUBES, ADD_TRAJECTORY_POINTS, EXECUTE_TRAJECTORY, OPEN_GRIPPER, CLOSE_GRIPPER, TASK_COMPLETED, RESET_ENVIRONMENT
 
 class API:
 
@@ -40,7 +36,7 @@ class API:
 
 
     def detect_object(self, segmentation_text):
-        output_dect_res = []
+
         self.logger.info(PROGRESS + "Capturing head and wrist camera images..." + ENDC)
         self.main_connection.send([CAPTURE_IMAGES])
         [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q, env_connection_message] = self.main_connection.recv()
@@ -60,7 +56,7 @@ class API:
             xmem_image.save(config.xmem_input_path)
 
         segmentation_texts = [segmentation_text]
-   
+
         self.logger.info(PROGRESS + "Segmenting head camera image..." + ENDC)
         model_predictions, boxes, segmentation_texts = models.get_langsam_output(rgb_image_head, self.langsam_model, segmentation_texts, self.segmentation_count)
         self.logger.info(OK + "Finished segmenting head camera image!" + ENDC)
@@ -96,18 +92,11 @@ class API:
             if object_width < object_length:
                 print("Orientation along shorter side (width):", np.around(bounding_cubes_orientations[i][0], 3))
                 print("Orientation along longer side (length):", np.around(bounding_cubes_orientations[i][1], 3), "\n")
-                output_dect_res.append(
-                    (object_width, object_length, object_height, np.around(bounding_cubes_orientations[i][0], 3)))
             else:
                 print("Orientation along shorter side (length):", np.around(bounding_cubes_orientations[i][1], 3))
                 print("Orientation along longer side (width):", np.around(bounding_cubes_orientations[i][0], 3), "\n")
-                output_dect_res.append(
-                    (object_width, object_length, object_height, np.around(bounding_cubes_orientations[i][1], 3)))
 
         self.segmentation_count += 1
-        return output_dect_res
-
-
 
 
 
@@ -121,19 +110,6 @@ class API:
 
         self.trajectory_length += len(trajectory)
 
-    def trajectory_approach(self, position, height, orientation, adj_x=-0.015, adj_y=-0.01, motion_points=100):
-        # Move to the approach position above the canned food
-        # approach_position = [position[0], position[1], height]
-        if orientation > 0:
-            approach_position = [position[0]-0.01, position[1], height]
-        else:
-            approach_position = [position[0]+0.01, position[1], height]
-        approach_position = [position[0]+adj_x, position[1]+adj_y, height]
-        # approach_position = [position[0] - 0.015, position[1] - 0.01, height]
-        trajectory = [
-            approach_position + [orientation]
-        ] * motion_points
-        return trajectory
 
 
     def open_gripper(self):

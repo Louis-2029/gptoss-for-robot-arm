@@ -210,3 +210,8 @@ __marimo__/
 .vscode/
 .idea/
 /language-models-trajectory-generators/.vscode
+
+/language-models-trajectory-generators/XMem/saves/XMem.pth
+/language-models-trajectory-generators/images/
+/language-models-trajectory-generators-origin/images/
+/language-models-trajectory-generators-origin/XMem/saves/XMem.pth

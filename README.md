@@ -28,4 +28,17 @@ wget -P XMem/saves https://github.com/hkchengrex/XMem/releases/download/v1.0/XMe
 pip install numpy==1.26.2 torch==2.3.1 torchvision==0.18.1
 ```
 
+environment file
+## set openai api key
+touch .env (win: type nul > .env)
+OPENAI_API_KEY = ""
 
+## install and config ollama
+install ollama from https://ollama.com/download
+ollama pull gpt-oss:20b
+
+gitignore file
+```text
+/language-models-trajectory-generators/XMem/saves/XMem.pth
+/language-models-trajectory-generators-origin/XMem/saves/XMem.pth
+```

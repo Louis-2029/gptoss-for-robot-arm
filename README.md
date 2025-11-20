@@ -1,6 +1,10 @@
 In this new branch, a new problem is defined as here:
 ```text
-In a simulation environment, there is a robot holding a camera and two canned food items. Currently the camera is looking at the first canned food and we want the camera to look at the second canned food.
+In a simulation environment, there is a robot holding a camera and two canned food items. 
+
+Currently the camera is looking at the first canned food and we want the camera to look at the second canned food.
+
+Additionally, integrate another camera beneath the gripper into the program.
 ```
 
 specific task: Implement the whole process

@@ -180,8 +180,8 @@ class Robot:
             init_up_vector = [-1, 0, 0]
         elif camera == "bottom":
 
-            init_camera_vector = [0, 0, -1]  # pointing down
-            init_up_vector = [0, 1, 0]
+            init_camera_vector = [0, 0, 1]  # pointing down
+            init_up_vector = [-1, 0, 0]
 
         camera_vector = rotation_matrix.dot(init_camera_vector)
         up_vector = rotation_matrix.dot(init_up_vector)

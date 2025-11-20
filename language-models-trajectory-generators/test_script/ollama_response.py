@@ -31,7 +31,7 @@ from utils import format_text, clear_image
 
 # clear GPU memory
 from utils import clear_gpu_memory
-sys.path.append("./XMem/")
+sys.path.append("../XMem/")
 print = functools.partial(print, flush=True)
 
 from XMem.model.network import XMem

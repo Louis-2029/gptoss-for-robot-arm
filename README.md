@@ -64,22 +64,7 @@ path: "./language-models-trajectory-generators/sawyer_robot/sawyer_description/u
 
 initial position: together with the first canned food(master_chef_can) at [-0.1, 0.6, 0.55]
 
-## Camera
-it is in the same camera setting as the original code
 
-head_camera_position = [0.0, 1.2, 0.6]
-
-head_camera_orientation_e = [0.0, 3 / 4.5 * math.pi, -math.pi / 2]
-
-camera_distance = 0.8
-
-camera_yaw = 225.0
-
-camera_pitch = -30.0
-
-camera_target_position = [0.0, 0.6, 0.3]
-
-wrist_camera_offset_sawyer = 0.125
 
 # Experiments
 command: "switch from right above the `master chef can` to right above the `cracker box`"
@@ -93,15 +78,95 @@ success figure:
 ## current limitation
 the cracker box can't be far away that the camera can't capture it
 
-## add an extra camera
-task: Add an extra camera beneath the gripper to represent the robot arm's point of view
+## Camera
 ### camera in pybullet environment
 - projection matrix
+
+- rotation matrix
+
 - view matrix
 
-original camera:
-- head camera
-- wrist camera
+```pythonc
+# derive projection matrix and rotation matrix 
+projection_matrix = p.computeProjectionMatrixFOV(fov, aspect, near_plane, far_plane)
+rotation_matrix = np.array(p.getMatrixFromQuaternion(camera_orientation_q)).reshape(3, 3)
 
-added camera: bottom
-- bottom camera
+# projection matrix
+proj_mat = p.computeViewMatrix(camera_position, camera_position + camera_vector, up_vector)
+
+# compute up vector, camera vector from rotation matrix
+camera_vector = rotation_matrix.dot(init_camera_vector)
+up_vector = rotation_matrix.dot(init_up_vector)
+
+# view matrix
+view_matrix = p.computeViewMatrix(camera_position, camera_position + camera_vector, up_vector)
+
+# derive the image given both view matrix and projection matrix
+image = p.getCameraImage(config.image_width, config.image_height, viewMatrix=view_matrix, projectionMatrix=projection_matrix, renderer=p.ER_BULLET_HARDWARE_OPENGL)
+
+```
+
+### original designed camera
+
+1. head camera
+
+```pythonc -configure.py 
+import math
+# head camera position and orientation
+head_camera_position = [0.0, 1.2, 0.6]
+
+head_camera_orientation_e = [0.0, 3 / 4.5 * math.pi, -math.pi / 2]
+
+# field of view, aspect ratio, min/max depth the camera can see
+fov, aspect, near_plane, far_plane = 60, 1.0, 0.01, 100
+```
+
+```pythonc -robot.py
+camera_position = config.head_camera_position
+camera_orientation_q = p.getQuaternionFromEuler(config.head_camera_orientation_e)
+```
+
+initial captured image: 
+<img src="./img/rgb_image_head.png" alt="head_camera_initial" width="200" height="200"/>
+
+location: fixed, not move with the robot arm
+
+2. wrist camera
+```pythonc -configure.py
+wrist_camera_offset_sawyer = 0.125
+```
+
+```pythonc -robot.py
+camera_position = list(p.getLinkState(self.id, self.ee_index, computeForwardKinematics=True)[0])
+if self.robot == "sawyer":
+    camera_position[2] -= config.wrist_camera_offset_sawyer
+camera_orientation_q = p.getLinkState(self.id, self.ee_index, computeForwardKinematics=True)[1]
+```
+
+
+initial captured image: 
+<img src="./img/rgb_image_wrist.png" alt="head_camera_initial" width="200" height="200"/>
+
+location: flexible, move with the robot arm
+
+### add an extra camera beneath the gripper
+3. bottom camera
+designed to be on the same (x,y) position as the wrist camera, but in the opposite looking direction
+```pythonc -configure.py
+bottom_camera_offset = 0.05
+```
+
+```pythonc -robot.py
+ee_pos, ee_orient_q = p.getLinkState(self.id, self.ee_index, computeForwardKinematics=True)[:2]
+
+camera_position = list(ee_pos)
+camera_position[2] -= config.bottom_camera_offset  # downward offset
+
+camera_orientation_q = p.getQuaternionFromEuler([-math.pi, 0, 0])
+```
+
+
+initial captured image: 
+<img src="./img/rgb_image_bottom.png" alt="head_camera_initial" width="200" height="200"/>
+
+location: flexible, move with the robot arm

@@ -62,7 +62,7 @@ camera_pitch = -30.0
 camera_target_position = [0.0, 0.6, 0.3]
 
 wrist_camera_offset_sawyer = 0.125
-bottom_camera_offset=0.05
+bottom_camera_offset = 0.05
 
 # Object grasping
 point_cloud_top_surface_filter = 0.06

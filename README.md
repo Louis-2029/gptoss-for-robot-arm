@@ -147,6 +147,8 @@ initial captured image:
 
 location: fixed, not move with the robot arm
 
+captured image after movement of the robot arm:
+<img src="./img/rgb_image_head_move.png" alt="head_camera_after_move"
 2. wrist camera
 ```pythonc -configure.py
 wrist_camera_offset_sawyer = 0.125
@@ -164,6 +166,9 @@ initial captured image:
 <img src="./img/rgb_image_wrist.png" alt="head_camera_initial" width="200" height="200"/>
 
 location: flexible, move with the robot arm
+
+captured image after movement of the robot arm:
+<img src="./img/rgb_image_wrist_move.png" alt="head_camera_after_move"
 
 ### add an extra camera beneath the gripper
 3. bottom camera
@@ -186,3 +191,6 @@ initial captured image:
 <img src="./img/rgb_image_bottom.png" alt="head_camera_initial" width="200" height="200"/>
 
 location: flexible, move with the robot arm
+
+captured image after movement of the robot arm:
+<img src="./img/rgb_image_bottom_move.png" alt="head_camera_after_move"

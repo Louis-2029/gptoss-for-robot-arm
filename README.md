@@ -80,23 +80,35 @@ the cracker box can't be far away that the camera can't capture it
 
 ## Camera
 ### camera in pybullet environment
+input parameters:
+- fov: field of view
+- aspect: aspect ratio
+- near_plane: min depth the camera can see
+- far_plane: max depth the camera can see
+- camera position: specified in advance, or together with the robot arm
+- camera orientation: specified in advance
+- initial camera vector: specified in advance
+- initial up vector: specified in advance
+
+Then we compute: 
 - projection matrix
 
 - rotation matrix
 
 - view matrix
 
+Finally we get the image captured
 ```pythonc
 # derive projection matrix and rotation matrix 
 projection_matrix = p.computeProjectionMatrixFOV(fov, aspect, near_plane, far_plane)
 rotation_matrix = np.array(p.getMatrixFromQuaternion(camera_orientation_q)).reshape(3, 3)
 
-# projection matrix
-proj_mat = p.computeViewMatrix(camera_position, camera_position + camera_vector, up_vector)
-
 # compute up vector, camera vector from rotation matrix
 camera_vector = rotation_matrix.dot(init_camera_vector)
 up_vector = rotation_matrix.dot(init_up_vector)
+
+# projection matrix
+proj_mat = p.computeViewMatrix(camera_position, camera_position + camera_vector, up_vector)
 
 # view matrix
 view_matrix = p.computeViewMatrix(camera_position, camera_position + camera_vector, up_vector)

@@ -43,13 +43,17 @@ class API:
         output_dect_res = []
         self.logger.info(PROGRESS + "Capturing head and wrist camera images..." + ENDC)
         self.main_connection.send([CAPTURE_IMAGES])
-        [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q, env_connection_message] = self.main_connection.recv()
+        # [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q, env_connection_message] = self.main_connection.recv()
+        [head_camera_position, head_camera_orientation_q, wrist_camera_position, wrist_camera_orientation_q,
+         bottom_camera_position, bottom_camera_orientation_q, env_connection_message] = self.main_connection.recv()
         self.logger.info(env_connection_message)
 
         self.head_camera_position = head_camera_position
         self.head_camera_orientation_q = head_camera_orientation_q
         self.wrist_camera_position = wrist_camera_position
         self.wrist_camera_orientation_q = wrist_camera_orientation_q
+        self.bottom_camera_position = bottom_camera_position
+        self.bottom_camera_orientation_q = bottom_camera_orientation_q
 
         rgb_image_head = Image.open(config.rgb_image_head_path).convert("RGB")
         depth_image_head = Image.open(config.depth_image_head_path).convert("L")

@@ -62,6 +62,7 @@ camera_pitch = -30.0
 camera_target_position = [0.0, 0.6, 0.3]
 
 wrist_camera_offset_sawyer = 0.125
+bottom_camera_offset=0.05
 
 # Object grasping
 point_cloud_top_surface_filter = 0.06
@@ -103,8 +104,13 @@ SAVE_IMAGE_WITH_NAME = 9
 # Paths
 rgb_image_wrist_path = "./images/rgb_image_wrist.png"
 depth_image_wrist_path = "./images/depth_image_wrist.png"
+
+rgb_image_bottom_path = "./images/rgb_image_bottom.png"
+depth_image_bottom_path = "./images/depth_image_bottom.png"
+
 rgb_image_head_path = "./images/rgb_image_head.png"
 depth_image_head_path = "./images/depth_image_head.png"
+
 rgb_image_trajectory_path = "./images/trajectory/rgb_image_{step}.png"
 depth_image_trajectory_path = "./images/trajectory/depth_image_{step}.png"
 bounding_cube_mask_image_path = "./images/bounding_cube_mask_{object}_{mask}.png"

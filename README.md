@@ -92,3 +92,16 @@ success figure:
 
 ## current limitation
 the cracker box can't be far away that the camera can't capture it
+
+## add an extra camera
+task: Add an extra camera beneath the gripper to represent the robot arm's point of view
+### camera in pybullet environment
+- projection matrix
+- view matrix
+
+original camera:
+- head camera
+- wrist camera
+
+added camera: bottom
+- bottom camera

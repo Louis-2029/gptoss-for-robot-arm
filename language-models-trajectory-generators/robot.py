@@ -158,6 +158,16 @@ class Robot:
         elif camera == "head":
             camera_position = config.head_camera_position
             camera_orientation_q = p.getQuaternionFromEuler(config.head_camera_orientation_e)
+        elif camera == "bottom":
+            # Get gripper (end-effector) position and orientation
+            ee_pos, ee_orient_q = p.getLinkState(self.id, self.ee_index, computeForwardKinematics=True)[:2]
+
+            # Place camera just below gripper
+            camera_position = list(ee_pos)
+            camera_position[2] -= config.bottom_camera_offset  # downward offset
+
+            # Point camera downward
+            camera_orientation_q = p.getQuaternionFromEuler([math.pi, 0, 0])
 
         projection_matrix = p.computeProjectionMatrixFOV(fov, aspect, near_plane, far_plane)
         rotation_matrix = np.array(p.getMatrixFromQuaternion(camera_orientation_q)).reshape(3, 3)
@@ -168,6 +178,10 @@ class Robot:
         elif camera == "head":
             init_camera_vector = [0, 0, 1]
             init_up_vector = [-1, 0, 0]
+        elif camera == "bottom":
+
+            init_camera_vector = [0, 0, -1]  # pointing down
+            init_up_vector = [0, 1, 0]
 
         camera_vector = rotation_matrix.dot(init_camera_vector)
         up_vector = rotation_matrix.dot(init_up_vector)
